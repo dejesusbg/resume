@@ -62,8 +62,10 @@ export default async function RootLayout({
 	const jsonLd = {
 		'@context': 'https://schema.org',
 		'@type': 'Person',
-		name: 'Ricardo Barrios García',
-		alternateName: 'dejesusbg',
+		name: 'Ricardo de Jesús Barrios García',
+		givenName: 'Ricardo de Jesús',
+		familyName: 'Barrios García',
+		alternateName: ['Ricardo Barrios', 'Ricardo Barrios García', 'dejesusbg'],
 		url: siteUrl,
 		image: new URL(t('thumbnail'), siteUrl).href,
 		jobTitle: t('jobTitle'),
