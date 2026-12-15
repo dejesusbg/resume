@@ -74,7 +74,13 @@ export default async function RootLayout({
 		nationality: 'Colombian',
 		alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad del Magdalena' },
 		knowsAbout: ['UX research', 'Machine learning', 'Software engineering', 'Web development'],
-		sameAs: ['https://github.com/dejesusbg', 'https://www.linkedin.com/in/dejesusbg'],
+		sameAs: [
+			'https://www.linkedin.com/in/dejesusbg',
+			'https://github.com/dejesusbg',
+			'https://repositorio.unimagdalena.edu.co/browse/author?value=Barrios%20Garc%C3%ADa,%20Ricardo%20de%20Jes%C3%BAs',
+			'https://www.instagram.com/dejesusbg',
+			'https://www.pinterest.com/dejesusbg',
+		],
 	};
 
 	return (
