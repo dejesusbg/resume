@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const siteUrl = 'https://dejesusbg.netlify.app';
+const siteUrl = 'https://dejesusbg.me';
 
 // Bump only when a page's content actually changes, so Google keeps trusting it.
 const lastModified = new Date('2026-12-16');

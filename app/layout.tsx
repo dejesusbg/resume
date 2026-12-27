@@ -10,7 +10,7 @@ import Webring from '@/components/ui/Webring';
 const inter = localFont({ src: '../fonts/InterVariable.ttf' });
 const instrument_serif = Instrument_Serif({ weight: '400', subsets: ['latin'] });
 
-const siteUrl = 'https://dejesusbg.netlify.app';
+const siteUrl = 'https://dejesusbg.me';
 
 export const viewport: Viewport = {
 	themeColor: '#f0e6fb',
