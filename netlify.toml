@@ -1,0 +1,6 @@
+# Send the old Netlify address to the custom domain, keeping the path.
+[[redirects]]
+  from = "https://dejesusbg.netlify.app/*"
+  to = "https://dejesusbg.me/:splat"
+  status = 301
+  force = true
