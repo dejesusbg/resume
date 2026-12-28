@@ -107,6 +107,18 @@
 	}
 }
 
+@media print {
+
+	/* Browsers print the glow as solid white, on top of the text */
+	#background-layer {
+		display: none;
+	}
+
+	[data-motion-stagger]>* {
+		animation: none;
+	}
+}
+
 @layer base {
 	* {
 		@apply shadow-misty;
