@@ -1,0 +1,7 @@
+# A frozen copy: plain files, nothing to build.
+[build]
+  command = "echo 'nothing to build'"
+  publish = "site"
+
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
