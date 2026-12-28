@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Ricardo Barrios",
-    "description": "Ricardo de Jesús Barrios García (dejesusbg) is a systems engineer from Colombia focused on UX research and applied machine learning. Explore his projects, résumé and contact details.",
-    "short": "Systems engineer focused on UX research and applied ML, building helpful digital experiences.",
-    "jobTitle": "Systems Engineer",
+    "title": "ricardo barrios",
+    "description": "hi, i'm ricardo de jesús barrios garcía (dejesusbg), a systems engineer from colombia with a focus on user experience research and applied machine learning.",
+    "short": "systems engineer focused on user experience research and applied machine learning, building experiences that help others.",
+    "jobTitle": "systems engineer",
     "alt": "Ricardo Barrios, systems engineer focused on UX research and applied machine learning",
-    "archiveTitle": "Project archive",
-    "archiveDescription": "A complete archive of Ricardo Barrios' projects: AI tools, web apps, accessibility, algorithms and academic software, with source code and live demos.",
-    "certificationsTitle": "Certifications",
-    "certificationsDescription": "Ricardo Barrios' certifications in AI engineering, Claude and Model Context Protocol, each with a link to verify it.",
+    "archiveTitle": "project archive",
+    "archiveDescription": "i'm ricardo barrios, and these are all my projects: ai tools, web apps, accessibility, algorithms and academic software, with source code and live demos.",
+    "certificationsTitle": "certifications",
+    "certificationsDescription": "i'm ricardo barrios, and these are my certifications in ai engineering, claude and model context protocol, each with a link to verify it.",
     "keywords": [
       "Ricardo Barrios",
       "Ricardo Barrios García",
@@ -23,12 +23,12 @@
       "Colombia"
     ],
     "thumbnail": "/thumbnail.png",
-    "projectsTitle": "My projects",
-    "projectsDescription": "Ricardo Barrios' main projects: a voice-driven Mac app, song recommendations based on neuroscience, a university scheduling redesign and navigation for visually impaired users.",
-    "contactTitle": "Contact me",
-    "contactDescription": "Write to Ricardo Barrios about a role, a side quest or anything else.",
-    "mosaicTitle": "Mosaic",
-    "mosaicDescription": "Things Ricardo Barrios wrote, and things by others worth going back to."
+    "projectsTitle": "my projects",
+    "projectsDescription": "i'm ricardo barrios, and these are my main projects: a voice-driven mac app, song recommendations based on neuroscience, a university scheduling redesign and navigation for visually impaired people.",
+    "contactTitle": "contact me",
+    "contactDescription": "i'm ricardo barrios. write to me about a role, a side quest or anything else.",
+    "mosaicTitle": "mosaic",
+    "mosaicDescription": "i'm ricardo barrios. these are things i wrote, and things by others worth going back to."
   },
   "nav": {
     "label": "Main",
