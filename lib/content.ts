@@ -1,15 +1,30 @@
 import entries from '@/content/mosaic.json';
 import { EntryProps, EntryTextProps } from '@/i18n/locale';
 
-const toTime = (date: string) => {
-	const [month, year] = date.split('/');
-	return Date.UTC(2000 + Number(year), Number(month) - 1);
+// Projects and certifications save their month, "12/26". Mosaic saves the day too, "12/28/26".
+const toParts = (date: string) => {
+	const parts = date.split('/');
+	return { month: parts[0].padStart(2, '0'), day: parts.length > 2 ? parts[1].padStart(2, '0') : null, year: parts[parts.length - 1] };
 };
 
-export const toYear = (date: string) => `20${date.split('/')[1]}`;
+const toTime = (date: string) => {
+	const { month, day, year } = toParts(date);
+	return Date.UTC(2000 + Number(year), Number(month) - 1, Number(day ?? 1));
+};
 
-// "12/26" -> "2026-12", the format <time> expects
-export const toDateTime = (date: string) => `${toYear(date)}-${date.split('/')[0].padStart(2, '0')}`;
+export const toYear = (date: string) => `20${toParts(date).year}`;
+
+// "12/28/26" -> "12/26", what the site shows
+export const toMonth = (date: string) => {
+	const { month, year } = toParts(date);
+	return `${month}/${year}`;
+};
+
+// "12/28/26" -> "2026-12-28" and "12/26" -> "2026-12", the formats <time> expects
+export const toDateTime = (date: string) => {
+	const { month, day } = toParts(date);
+	return [toYear(date), month, day].filter(Boolean).join('-');
+};
 
 // Remembers where each item is in the content files
 export const withIndex = <T>(items: T[]) => items.map((item, index) => ({ ...item, index }));

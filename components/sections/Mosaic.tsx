@@ -1,7 +1,7 @@
 import { Anchor, IconText } from '@/components/ui/Link';
 import PixelO from '@/components/ui/PixelO';
 import { EntryProps } from '@/i18n/locale';
-import { getEntryText, toDateTime } from '@/lib/content';
+import { getEntryText, toDateTime, toMonth } from '@/lib/content';
 import { editable } from '@/lib/editable';
 import clsx from 'clsx';
 import { useLocale, useTranslations } from 'next-intl';
@@ -34,7 +34,7 @@ export const Cover = ({ image, index, className, iconClassName }: CoverProps) =>
 
 export const EntryDate = ({ date }: { date: string | null }) => {
 	const t = useTranslations('mosaicPage');
-	return date ? <time dateTime={toDateTime(date)}>{date}</time> : <span>{t('draft')}</span>;
+	return date ? <time dateTime={toDateTime(date)}>{toMonth(date)}</time> : <span>{t('draft')}</span>;
 };
 
 const Entry = ({ entry, index }: { entry: EntryProps; index: number }) => {

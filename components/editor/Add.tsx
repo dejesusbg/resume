@@ -5,9 +5,11 @@ import { EntryProps, ProjectProps } from '@/i18n/locale';
 import { languages } from '@/lib/editor/ops';
 import { useRouter } from 'next/navigation';
 
-export const getToday = () => {
+// "12/26" for projects, and "12/28/26" for mosaic
+export const getToday = (withDay = false) => {
 	const today = new Date();
-	return `${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getFullYear()).slice(2)}`;
+	const parts = [today.getMonth() + 1, ...(withDay ? [today.getDate()] : []), today.getFullYear() % 100];
+	return parts.map((part) => String(part).padStart(2, '0')).join('/');
 };
 
 const numbered = (name: string, taken: string[]) => {

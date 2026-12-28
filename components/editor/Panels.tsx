@@ -165,9 +165,9 @@ export const EntryPanel = ({ content, locale, slug }: PanelProps & { slug: strin
 
 		const ops: Op[] = [
 			{ op: 'set', file: 'mosaic', path: [position, 'slug'], value: address },
-			{ op: 'set', file: 'mosaic', path: [position, 'date'], value: entry.published ?? getToday() },
+			{ op: 'set', file: 'mosaic', path: [position, 'date'], value: entry.published ?? getToday(true) },
 			{ op: 'set', file: 'mosaic', path: [position, 'published'] },
-			// The last one published goes first in its month. One that was already on the site keeps its place too.
+			// The last one published goes first in its day. One that was already on the site keeps its place too.
 			...(entry.published ? [] : [{ op: 'move' as const, file: 'mosaic' as const, path: [], index: position, to: 0 }]),
 		];
 		const saved = await save(ops, true);
