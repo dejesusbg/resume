@@ -1,0 +1,64 @@
+// The site keeps text as Markdown. The editor only shows words and links, so these go back and forth.
+const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`);
+const escapeMarkdown = (text: string) => text.replace(/[\\`*_[\]<]/g, '\\$&');
+const unescapeMarkdown = (text: string) => text.replace(/\\([\\`*_[\]<#>+\-.])/g, '$1');
+
+export const toHtml = (markdown: string) => {
+	const links = /\[((?:\\.|[^\]\\])+)\]\(([^)\s]+)\)/g;
+	let html = '';
+	let end = 0;
+	for (const match of markdown.matchAll(links)) {
+		html += escapeHtml(unescapeMarkdown(markdown.slice(end, match.index)));
+		html += `<a data-href="${escapeHtml(match[2])}">${escapeHtml(unescapeMarkdown(match[1]))}</a>`;
+		end = match.index + match[0].length;
+	}
+	return html + escapeHtml(unescapeMarkdown(markdown.slice(end)));
+};
+
+const read = (node: Node): string => {
+	if (node.nodeType === Node.TEXT_NODE) return escapeMarkdown((node.textContent ?? '').replace(/[\u00a0\n]/g, ' '));
+	if (node.nodeName === 'BR') return ' ';
+	const inside = [...node.childNodes].map(read).join('');
+	const href = node instanceof HTMLElement && node.nodeName === 'A' ? node.dataset.href : '';
+	return href && inside.trim() ? `[${inside}](${href})` : inside;
+};
+
+// A "#", ">" or "1." only means something in Markdown at the start of a line
+export const toMarkdown = (node: Node) => read(node).trim().replace(/^(#|>|[-+](?= )|\d+(?=\. ))/, (start) => (/\d/.test(start) ? start : `\\${start}`)).replace(/^(\d+)\. /, '$1\\. ');
+
+// What people type or paste as an address
+export const toHref = (text: string) => {
+	const href = text.trim().replace(/[\s()]/g, encodeURIComponent).replace(/\(/g, '%28').replace(/\)/g, '%29');
+	if (!href || /^([a-z]+:|\/|#)/i.test(href)) return href;
+	return /^[^/]+@[^/]+\.[^/]+$/.test(href) ? `mailto:${href}` : `https://${href}`;
+};
+
+export const fromHref = (href = '') => href.replace(/^(https:\/\/|mailto:)/, '');
+
+export interface Block {
+	id: number;
+	type: 'p' | 'h2' | 'img';
+	text: string;
+	src?: string;
+}
+
+let lastId = 0;
+export const createBlock = (type: Block['type'], text = '', src?: string): Block => ({ id: ++lastId, type, text, src });
+
+export const toBlocks = (body = ''): Block[] => {
+	const blocks = body.split(/\n{2,}/).filter((text) => text.trim()).map((text) => {
+		const image = text.match(/^!\[.*?\]\((\S+?)(?: "(.*)")?\)$/);
+		if (image) return createBlock('img', (image[2] ?? '').replace(/\\"/g, '"'), image[1]);
+		return text.startsWith('## ') ? createBlock('h2', text.slice(3)) : createBlock('p', text);
+	});
+	return blocks.length ? blocks : [createBlock('p')];
+};
+
+export const toBody = (blocks: Block[]) => blocks
+	.filter(({ type, text }) => type === 'img' || text)
+	.map(({ type, text, src }) => {
+		if (type !== 'img') return type === 'h2' ? `## ${text}` : text;
+		const caption = text.replace(/"/g, '\\"');
+		return `![${text.replace(/[[\]]/g, '')}](${src}${caption ? ` "${caption}"` : ''})`;
+	})
+	.join('\n\n');
