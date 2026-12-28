@@ -1,14 +1,15 @@
+import { Editor } from '@/components/editor';
 import Background from '@/components/ui/Background';
+import { Anchor } from '@/components/ui/Link';
+import Nav from '@/components/ui/Nav';
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { Instrument_Serif } from 'next/font/google';
 import localFont from 'next/font/local';
 import './globals.css';
-import Webring from '@/components/ui/Webring';
 
 const inter = localFont({ src: '../fonts/InterVariable.ttf' });
-const instrument_serif = Instrument_Serif({ weight: '400', subsets: ['latin'] });
+const etBook = localFont({ src: '../fonts/ETBook-SemiBold.ttf', variable: '--font-et-book' });
 
 const siteUrl = 'https://dejesusbg.me';
 
@@ -25,7 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 	return {
 		metadataBase: new URL(siteUrl),
-		title: { default: title, template: `%s — Ricardo Barrios` },
+		// The same short title on every tab. Search results and shared links use the ones in openGraph
+		title: (await getTranslations('home'))('title'),
 		description,
 		keywords: t.raw('keywords') as string[],
 		authors: [{ name: 'Ricardo Barrios', url: siteUrl }],
@@ -59,6 +61,7 @@ export default async function RootLayout({
 }>) {
 	const locale = await getLocale();
 	const t = await getTranslations('meta');
+	const tNav = await getTranslations('nav');
 	const jsonLd = {
 		'@context': 'https://schema.org',
 		'@type': 'Person',
@@ -85,17 +88,23 @@ export default async function RootLayout({
 
 	return (
 		<html lang={locale}>
-			<body className={`${inter.className} antialiased`}>
+			<body className={`${inter.className} ${etBook.variable} antialiased`}>
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
 				/>
 				<NextIntlClientProvider>
 					<Background />
-					<main>
-						{children}
-					</main>
-					<Webring />
+					<Anchor href="#content" className="absolute z-40 font-semibold transition -translate-y-16 left-6 top-2 focus:translate-y-0">
+						{tNav('skip')}
+					</Anchor>
+					<div className="flex flex-col gap-6 p-6 max-w-[548px] sm:max-w-[600px] sm:p-[50px]">
+						<Nav />
+						<main id="content" tabIndex={-1} data-motion-stagger className="flex flex-col gap-6 focus-visible:ring-0">
+							{children}
+						</main>
+					</div>
+					<Editor />
 				</NextIntlClientProvider>
 			</body>
 		</html>
