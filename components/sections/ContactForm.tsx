@@ -42,7 +42,7 @@ const ContactForm = () => {
 			</label>
 			<label className="flex flex-col gap-1.5">
 				<span className="font-semibold">{t('message')}</span>
-				<textarea name="message" required rows={5} placeholder={t('messagePlaceholder')} className={clsx(fieldClassName, 'block resize-y min-h-[156px]')} />
+				<textarea name="message" required rows={5} placeholder={t('messagePlaceholder')} className={clsx(fieldClassName, 'block resize-none')} />
 			</label>
 			<button
 				type="submit"
