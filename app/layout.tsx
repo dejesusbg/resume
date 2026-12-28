@@ -74,7 +74,7 @@ export default async function RootLayout({
 				/>
 				<NextIntlClientProvider>
 					<Background />
-					<Anchor href="#content" className="absolute z-40 font-semibold transition -translate-y-16 left-6 top-2 focus:translate-y-0">
+					<Anchor href="#content" className="absolute z-40 font-semibold select-none transition -translate-y-16 left-6 top-2 focus:translate-y-0">
 						{tNav('skip')}
 					</Anchor>
 					<div className="flex flex-col gap-6 p-6 max-w-[548px] sm:max-w-[600px] sm:p-[50px]">
