@@ -41,13 +41,21 @@
   "home": {
     "title": "ricardo",
     "paragraphs": [
-      "I love to build experiences that help others.",
-      "I learned to [code](https://en.wikipedia.org/wiki/Web_development) just to build websites, and now understanding how [people and machines](https://transformer-circuits.pub/2026/workspace/) behave is the part of engineering I'm best at.",
-      "I studied systems engineering at [Universidad del Magdalena](https://www.unimagdalena.edu.co). For my thesis I [redesigned the scheduling system](https://hdl.handle.net/20.500.14923/25334) behind 30+ undergraduate programs, and it hit a usability score of 81 that most software never reaches. Then came [applied AI engineering](/certifications) at Claude Academy.",
-      "Lately I've been building [Ditto](https://github.com/dejesusbg/ditto), a Mac app where you hold a key, say anything, and it gets done. Also [matching songs](https://github.com/dejesusbg/spotimind) by how the human brain would react to them, and a [money tracker](https://usebalance.netlify.app) that lives only on your phone.",
-      "Before that, I made [voice-guided navigation](https://github.com/dejesusbg/truenavi) for visually impaired people with a team of four, a model that tells [a ripe mango from a rotten one](https://github.com/dejesusbg/mangifera), a [cardboard robot](https://github.com/dejesusbg/ecobot) that lectures students about recycling and means it, and a bot that [plays a word game](https://github.com/dejesusbg/wordflow-bot) for me, because losing is not an option.",
-      "Open to user research and machine learning roles, and being convinced otherwise. Always up for side quests.",
-      "If you've read this far, say something ;)"
+      "i love to build experiences that help others.",
+      "i'm ricardo barrios garcía, i learned to code at 15 just because i wanted to create websites. since then i have learned that understanding the systems behind the [behaviour of people and machines](http://transformer-circuits.pub/) is the hardest, yet most rewarding part.",
+      "i studied systems engineering at [unimagdalena](https://www.unimagdalena.edu.co/).",
+      "when i just started, i spent my time building silly [note-taking](https://github.com/dejesusbg/notes) apps and even my take on google's [design systems](https://github.com/dejesusbg/md3).",
+      "it all scaled up during my degree, whilst creating [microservices stores](https://github.com/dejesusbg/ecommerce) in java, [voting systems](https://github.com/dejesusbg/acme) in php, [colour libraries](https://github.com/dejesusbg/monet) in javascript, [computer vision models](https://github.com/dejesusbg/mangifera) in python, and [voice-guided navigation](https://github.com/dejesusbg/truenavi) for visually impaired people, in typescript.",
+      "in the meantime, i also made a company's first ever [website](https://rdingnova.com.co/).",
+      "none of it felt strongly intertwined, until i noticed how user-centred principles were always part of their design. for my thesis i [redesigned the scheduling system](https://hdl.handle.net/20.500.14923/25334) behind 30+ undergraduate programs, and it hit a (way above average) usability score of 81. moreover, it got me a meritorious research distinction.",
+      "going back in time, this started after being the symbolic [youth secretary of government](https://lalupacienaga.com.co/tomo-posesion-alcalde-infantil-de-cienaga-juan-camilo-orozco-y-su-gabinete/) in my hometown at 11, which gave me an early taste of leadership and shaped how i see decisions.",
+      "all those learnings caught up for studying forward deployed engineering at [claude academy](/certifications).",
+      "i never lost my rabbit-holing habits, like [matching songs](https://github.com/dejesusbg/spotimind) by how the human brain would react to them, or building a bot that [plays a word game](https://github.com/dejesusbg/wordflow) for me, because losing is optional.",
+      "lately i've been building [ditto](https://github.com/dejesusbg/ditto), a mac app where you hold a key, say anything, and it gets done.",
+      "perchance the future of computers is a [relay](https://lnkd.in/p/ekCEwyXd).",
+      "among my priorities, i want to keep exploring [cognition and mechanistic interpretability](https://www.nottingham.ac.uk/study/postgraduate-taught/courses/computational-neuroscience-cognition-and-ai-msc.html).",
+      "i'm open to user research and applied machine learning roles, though you can always talk me into a side quest.",
+      "if you've read this far, say something ;)"
     ],
     "contact": "Contact me",
     "cta": "Full résumé",

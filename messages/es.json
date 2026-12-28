@@ -41,13 +41,21 @@
     "home": {
         "title": "ricardo",
         "paragraphs": [
-            "Me encanta crear experiencias que ayuden a los demás.",
-            "Aprendí a [programar](https://es.wikipedia.org/wiki/Desarrollo_web) solo para construir sitios web, y ahora comprender el comportamiento de [personas y máquinas](https://transformer-circuits.pub/2026/workspace/) es la parte de la ingeniería que mejor se me da.",
-            "Estudié ingeniería de sistemas en la [Universidad del Magdalena](https://www.unimagdalena.edu.co). En mi tesis [rediseñé el sistema de programación académica](https://hdl.handle.net/20.500.14923/25334) de 30+ programas de pregrado, y logró un puntaje de usabilidad de 81 que casi ningún software alcanza. Después vino la [ingeniería de IA aplicada](/certifications) en Claude Academy.",
-            "Últimamente he estado construyendo [Ditto](https://github.com/dejesusbg/ditto), una app para Mac en la que mantienes una tecla, dices lo que sea y se hace. También [encontrar canciones similares](https://github.com/dejesusbg/spotimind) según cómo reaccionaría el cerebro humano a ellas, y un [control de dinero](https://usebalance.netlify.app) que vive solo en tu celular.",
-            "Antes de eso, hice [navegación guiada por voz](https://github.com/dejesusbg/truenavi) para personas con discapacidad visual con un equipo de cuatro, un modelo que distingue [un mango maduro de uno podrido](https://github.com/dejesusbg/mangifera), un [robot de cartón](https://github.com/dejesusbg/ecobot) que enseña sobre reciclaje y lo pone en práctica, y un bot que [juega un juego de palabras](https://github.com/dejesusbg/wordflow-bot) por mí, ya que perder no es una opción.",
-            "Estoy abierto a roles de user research y machine learning, pero puedes convencerme de cualquier side quest.",
-            "Si has llegado hasta por acá, di algo ;)"
+            "me encanta crear experiencias que ayuden a los demás.",
+            "soy ricardo barrios garcía. aprendí a programar a los 15 simplemente para crear páginas web, desde ahí he descubierto que los sistemas detrás del [comportamiento de personas y máquinas](http://transformer-circuits.pub/) son tanto la parte más difícil como la más gratificante.",
+            "estudié ingeniería de sistemas en la [unimagdalena](https://www.unimagdalena.edu.co/).",
+            "cuando apenas empezaba, me la pasé haciendo apps para [tomar notas](https://github.com/dejesusbg/notes) y hasta mi versión de los [sistemas de diseño](https://github.com/dejesusbg/md3) de google.",
+            "todo fue creciendo durante la carrera, mientras hacía [tiendas con microservicios](https://github.com/dejesusbg/ecommerce) en java, [sistemas de votación](https://github.com/dejesusbg/acme) en php, [librerías de colores](https://github.com/dejesusbg/monet) en javascript, [modelos de visión por computadora](https://github.com/dejesusbg/mangifera) en python y, en typescript, [navegación guiada por voz](https://github.com/dejesusbg/truenavi) para personas con discapacidad visual.",
+            "asimismo, hice el primer [sitio web](https://rdingnova.com.co/) de una empresa.",
+            "sentía que nada estaba realmente entrelazado, hasta que noté que los principios centrados en el usuario siempre habían sido parte de su diseño. en mi tesis [rediseñé el sistema de programación académica](https://hdl.handle.net/20.500.14923/25334) de más de 30 programas de pregrado, y logré un puntaje (muy por encima del promedio) de usabilidad de 81. además, recibí la distinción de tesis meritoria.",
+            "retrocediendo en el tiempo, todo esto empezó cuando fui, de forma simbólica, [secretario de gobierno infantil](https://lalupacienaga.com.co/tomo-posesion-alcalde-infantil-de-cienaga-juan-camilo-orozco-y-su-gabinete/) de mi ciudad a los 11, lo cual me dio una pauta de liderazgo y marcó la forma en la que veo las decisiones.",
+            "todos esos aprendizajes se juntaron cuando empecé a estudiar forward deployed engineering en [claude academy](/certifications).",
+            "nunca perdí la buena costumbre de hacer cosas random, como [encontrar canciones similares](https://github.com/dejesusbg/spotimind) según cómo reaccionaría el cerebro humano, o crear un bot que [se pasa un juego de palabras](https://github.com/dejesusbg/wordflow) por mí, solo porque sí.",
+            "últimamente he estado construyendo [ditto](https://github.com/dejesusbg/ditto), una app para mac en la que mantienes una tecla, dices lo que sea y se hace.",
+            "quizás el futuro de los computadores sea un [relay](https://lnkd.in/p/ekCEwyXd).",
+            "entre mis prioridades, quiero seguir explorando la [cognición y la interpretabilidad mecanística](https://www.nottingham.ac.uk/study/postgraduate-taught/courses/computational-neuroscience-cognition-and-ai-msc.html).",
+            "estoy abierto a roles de user research y machine learning aplicado, aunque siempre puedes convencerme de cualquier side quest.",
+            "si has llegado hasta por acá, di algo ;)"
         ],
         "contact": "Contacto",
         "cta": "Currículum completo",
