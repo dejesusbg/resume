@@ -68,7 +68,7 @@ const Editor = () => {
 				[data-edit]:hover { outline: 2px solid color-mix(in srgb, var(--color-periw) 40%, transparent); }
 				${selected ? `[data-edit=${JSON.stringify(selected)}] { outline: 2px solid var(--color-periw) !important; }` : ''}
 			`}</style>
-			<aside aria-label="editor" className="fixed inset-y-0 right-0 z-20 flex flex-col gap-5 w-[540px] p-[50px] overflow-y-auto overscroll-contain [scrollbar-width:none] border-l-2 border-misty bg-frost">
+			<aside aria-label="editor" className="fixed inset-y-0 right-0 z-20 flex flex-col gap-5 *:shrink-0 w-[540px] p-[50px] overflow-y-auto overscroll-contain [scrollbar-width:none] border-l-2 border-misty bg-frost">
 				{view === 'publish' ? <PublishPanel /> : (
 					<>
 						<div className="flex gap-5">
