@@ -113,7 +113,7 @@
             "description": "Mantén una tecla, di lo que sea y se hace, sin fallas. Una app para Mac para hacer cosas en voz alta mientras sigues en lo tuyo.",
             "stat": "Gratis y de código abierto",
             "link": "https://github.com/dejesusbg/ditto",
-            "imageSrc": "/shortcuts.webp",
+            "imageSrc": "/photos.webp",
             "tags": [
                 "Swift",
                 "Whisper",
@@ -125,7 +125,7 @@
             "date": "12/26"
         },
         {
-            "title": "Portfolio v3",
+            "title": "portfolio (v3)",
             "description": "Mi sitio anterior: una credencial 3D que puedes girar, con unas palabras en la parte de atrás.",
             "link": "https://v3.dejesusbg.me",
             "tags": [
@@ -139,11 +139,11 @@
             "date": "12/26"
         },
         {
-            "title": "Neuroscience Song Recommendations",
+            "title": "spotimind",
             "description": "Encuentra canciones similares teniendo en cuenta cómo el cerebro humano reaccionaría a ellas.",
             "stat": "5x menos artistas repetidos",
             "link": "https://github.com/dejesusbg/spotimind",
-            "imageSrc": "/photos.webp",
+            "imageSrc": "/images/music.webp",
             "tags": [
                 "Python",
                 "TRIBE v2",
@@ -157,7 +157,7 @@
             "date": "10/26"
         },
         {
-            "title": "Offline Money Tracker",
+            "title": "balance",
             "description": "Un control de dinero que vive solo en tu celular, anota un peso en tres toques y por fin responde a dónde se fue todo.",
             "stat": "Funciona sin conexión",
             "link": "https://usebalance.netlify.app",
@@ -173,7 +173,7 @@
             "date": "10/26"
         },
         {
-            "title": "Proactive Contextual Assistant",
+            "title": "wade",
             "description": "Un asistente en la barra de menú que solo interrumpe cuando el modelo sabe que estás atascado, a diferencia de lo que solía hacer Clippy.",
             "stat": "En progreso",
             "tags": [
@@ -186,7 +186,7 @@
             "date": "05/26"
         },
         {
-            "title": "Portfolio v2",
+            "title": "portfolio (v2)",
             "description": "El de mi nombre en letras serif enormes y un manifiesto largo justo debajo.",
             "link": "https://v2.dejesusbg.me",
             "tags": [
@@ -199,7 +199,7 @@
             "date": "05/26"
         },
         {
-            "title": "Academic Scheduling Redesign",
+            "title": "thesis",
             "description": "Rediseñé un sistema universitario de programación académica para 30+ programas de pregrado y logré un puntaje de usabilidad de 81 que casi ningún software alcanza.",
             "stat": "Tesis de grado meritoria",
             "link": "https://hdl.handle.net/20.500.14923/25334",
@@ -217,7 +217,7 @@
             "date": "03/26"
         },
         {
-            "title": "Ecological AI Assistant",
+            "title": "ecobot",
             "description": "Un robot hecho de cartón, botellas de plástico y la pantalla de un celular viejo, que enseña sobre reciclaje y lo pone en práctica.",
             "stat": "Admirado por estudiantes",
             "link": "https://github.com/dejesusbg/ecobot",
@@ -231,7 +231,7 @@
             "date": "10/25"
         },
         {
-            "title": "Shorts Brainrot",
+            "title": "shorts",
             "description": "Le das un archivo JSON y te devuelve un corto terminado: guion, narración, escenas y música, listo.",
             "stat": "Generación en menos de 3 minutos",
             "link": "https://github.com/dejesusbg/shorts",
@@ -244,7 +244,7 @@
             "date": "09/25"
         },
         {
-            "title": "Portfolio v1",
+            "title": "portfolio (v1)",
             "description": "El oscuro, con mi nombre a la izquierda y todo lo demás a la derecha.",
             "link": "https://v1.dejesusbg.me",
             "tags": [
@@ -256,7 +256,7 @@
             "date": "06/25"
         },
         {
-            "title": "Blind-First Navigation App",
+            "title": "truenavi",
             "description": "Navegación guiada por voz para personas con discapacidad visual, construida para funcionar en un campus universitario real.",
             "link": "https://github.com/dejesusbg/truenavi",
             "imageSrc": "/maps.webp",
@@ -276,7 +276,7 @@
             "date": "03/25"
         },
         {
-            "title": "Microservices Store",
+            "title": "ecommerce",
             "description": "Un backend de e-commerce con servicios de producto, pedidos, inventario y pagos, con caché y seguridad en el API gateway.",
             "link": "https://github.com/dejesusbg/ecommerce",
             "tags": [
@@ -294,7 +294,7 @@
             "date": "02/25"
         },
         {
-            "title": "Engineering Corporate Website",
+            "title": "ingnova",
             "description": "El primer sitio web de INGNOVA SAS, tan moderno y sencillo que hasta ellos mismos lo actualizan.",
             "stat": "Primer resultado en Google",
             "link": "https://rdingnova.com.co/",
@@ -309,7 +309,7 @@
             "date": "02/25"
         },
         {
-            "title": "AI-Powered Mango Classifier",
+            "title": "mangifera",
             "description": "Modelos de visión por computadora que distinguen un mango maduro de uno podrido, optimizando así los procesos agrícolas.",
             "stat": "~99% de precisión",
             "link": "https://github.com/dejesusbg/mangifera",
@@ -322,7 +322,7 @@
             "date": "10/24"
         },
         {
-            "title": "Wordflow Bot",
+            "title": "wordflow",
             "description": "Un script que juega un juego de palabras en línea por ti, ya que perder no es una opción.",
             "link": "https://github.com/dejesusbg/wordflow-bot",
             "tags": [
@@ -341,7 +341,7 @@
             "date": "10/24"
         },
         {
-            "title": "Aura Habit Tracking",
+            "title": "aura",
             "description": "Un rastreador de hábitos que funciona sin conexión y convierte tus rachas en puntos, para no saltarse ni un día.",
             "link": "https://auraby.netlify.app",
             "tags": [
@@ -352,7 +352,7 @@
             "date": "08/24"
         },
         {
-            "title": "Educational Tracking Software",
+            "title": "educadata",
             "description": "Una plataforma en la que docentes y padres pueden conocer las notas y el progreso de un estudiante.",
             "tags": [
                 "Spring Boot",
@@ -377,7 +377,7 @@
             "date": "04/24"
         },
         {
-            "title": "Monet Palette Library",
+            "title": "monet",
             "description": "Una librería de paletas de color para Material You en Tailwind V3.",
             "link": "https://github.com/dejesusbg/monet",
             "tags": [
@@ -389,7 +389,7 @@
             "date": "03/24"
         },
         {
-            "title": "Electronic Voting System",
+            "title": "acme",
             "description": "Sistema para elecciones escolares con autenticación segura y resultados en vivo.",
             "link": "https://github.com/dejesusbg/acme-voting",
             "tags": [
@@ -401,7 +401,7 @@
             "date": "03/24"
         },
         {
-            "title": "Recursive Descent Parser",
+            "title": "rdparser",
             "description": "Parser para expresiones aritméticas usando notación posfija e infija.",
             "link": "https://github.com/dejesusbg/rdparser",
             "tags": [
@@ -420,7 +420,7 @@
             "date": "05/23"
         },
         {
-            "title": "Legal Education Platform",
+            "title": "lawyer",
             "description": "Una plataforma donde estudiantes de derecho comparten materiales de estudio y recursos legales.",
             "tags": [
                 "Flask",
@@ -432,7 +432,7 @@
             "date": "04/23"
         },
         {
-            "title": "Deterministic Finite Automaton",
+            "title": "dfautomaton",
             "description": "Un AFD simple para expresiones numéricas y números romanos.",
             "link": "https://github.com/dejesusbg/dfautomaton",
             "tags": [
@@ -451,7 +451,7 @@
             "date": "09/22"
         },
         {
-            "title": "Simple Notes App",
+            "title": "notes",
             "description": "App de notas sin conexión, con Material Design y modo oscuro.",
             "link": "https://notes-mui.netlify.app/",
             "tags": [
@@ -463,7 +463,7 @@
             "date": "04/22"
         },
         {
-            "title": "MD3 Components",
+            "title": "md3",
             "description": "Un framework ligero de Material Design 3 con temas dinámicos, antes de que Google publicara el suyo.",
             "link": "https://github.com/dejesusbg/md3",
             "tags": [
