@@ -1,4 +1,5 @@
 // The site keeps text as Markdown. The editor only shows words and links, so these go back and forth.
+// Words are saved in lowercase, as the site shows them. Addresses keep their capitals.
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`);
 const escapeMarkdown = (text: string) => text.replace(/[\\`*_[\]<]/g, '\\$&');
 const unescapeMarkdown = (text: string) => text.replace(/\\([\\`*_[\]<#>+\-.])/g, '$1');
@@ -16,7 +17,7 @@ export const toHtml = (markdown: string) => {
 };
 
 const read = (node: Node): string => {
-	if (node.nodeType === Node.TEXT_NODE) return escapeMarkdown((node.textContent ?? '').replace(/[\u00a0\n]/g, ' '));
+	if (node.nodeType === Node.TEXT_NODE) return escapeMarkdown((node.textContent ?? '').replace(/[\u00a0\n]/g, ' ').toLowerCase());
 	if (node.nodeName === 'BR') return ' ';
 	const inside = [...node.childNodes].map(read).join('');
 	const href = node instanceof HTMLElement && node.nodeName === 'A' ? node.dataset.href : '';

@@ -47,7 +47,7 @@ interface FieldProps {
 	value: string;
 	onChange: (value: string) => void;
 	multiline?: boolean;
-	// Links keep their capitals, everything else looks like it does on the site
+	// Links keep their capitals, everything else is saved in lowercase, as the site shows it
 	exact?: boolean;
 	placeholder?: string;
 	// Returns what is wrong with the value, which then isn't saved
@@ -72,8 +72,8 @@ export const Field = ({ id, label, value, onChange, multiline, exact, placeholde
 	}, [value]);
 
 	const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-		const next = event.target.value;
-		setDraft(next);
+		setDraft(event.target.value);
+		const next = exact ? event.target.value : event.target.value.toLowerCase();
 		if (check?.(next)) return;
 		typed.current = normalize(next);
 		onChange(next);

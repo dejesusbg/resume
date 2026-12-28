@@ -21,7 +21,7 @@ export const AddProject = ({ featured }: { featured?: boolean }) => {
 	if (!on || !content) return null;
 
 	const handleAdd = async () => {
-		const title = numbered('New project', content.en.projects.map((project) => project.title));
+		const title = numbered('new project', content.en.projects.map((project) => project.title));
 		const value: ProjectProps = { title, description: '', tags: [], ...(featured ? { featured } : {}), date: getToday() };
 		await save(languages.map((file) => ({ op: 'insert', file, path: ['projects'], index: 0, value })));
 		update({ selected: 'projects.0', view: 'edit' });
@@ -38,7 +38,7 @@ export const AddEntry = () => {
 	const handleAdd = async (type: 'article' | 'link') => {
 		const slug = numbered(`new ${type}`, content.mosaic.map((entry) => entry.slug.replaceAll('-', ' '))).replaceAll(' ', '-');
 		const empty = { title: '', line: '' };
-		const value: EntryProps = { slug, date: null, ...(type === 'link' ? { link: 'https://' } : {}), en: { ...empty, title: `New ${type}` }, es: empty };
+		const value: EntryProps = { slug, date: null, ...(type === 'link' ? { link: 'https://' } : {}), en: { ...empty, title: `new ${type}` }, es: empty };
 		const saved = await save([{ op: 'insert', file: 'mosaic', path: [], index: 0, value }]);
 		if (!saved) return;
 		if (type === 'article') router.push(`/mosaic/${slug}`);

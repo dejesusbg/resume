@@ -56,7 +56,7 @@ const RichText = ({ value, onChange, label, as: Tag = 'div', className, placehol
 	const latest = useRef(onChange);
 	latest.current = onChange;
 
-	const read = (node: Node) => (plain ? node.textContent!.replace(/\s+/g, ' ').trim() : toMarkdown(node));
+	const read = (node: Node) => (plain ? node.textContent!.replace(/\s+/g, ' ').trim().toLowerCase() : toMarkdown(node));
 
 	const emit = () => {
 		const markdown = read(ref.current!);
