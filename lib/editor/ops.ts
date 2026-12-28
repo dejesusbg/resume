@@ -8,7 +8,8 @@ export type Value = string | string[] | boolean | null | object;
 export type Op =
 	| { op: 'set'; file: FileName; path: Path; value?: Value }
 	| { op: 'insert'; file: FileName; path: Path; index: number; value: Value }
-	| { op: 'remove'; file: FileName; path: Path; index: number };
+	| { op: 'remove'; file: FileName; path: Path; index: number }
+	| { op: 'move'; file: FileName; path: Path; index: number; to: number };
 
 export interface Content {
 	en: MessagesProps;
@@ -45,7 +46,10 @@ export const applyOps = (content: Content, ops: Op[]): Content => {
 		const list = walk(next[op.file], op.path);
 		if (!Array.isArray(list)) throw new Error(`${op.path.join('.')} is not a list`);
 		if (op.op === 'insert') list.splice(op.index, 0, op.value);
-		else if (op.index < list.length) list.splice(op.index, 1);
+		else if (op.index < list.length) {
+			const [item] = list.splice(op.index, 1);
+			if (op.op === 'move') list.splice(op.to, 0, item);
+		}
 	}
 
 	return next;

@@ -42,6 +42,37 @@ const describe = (value: unknown, other?: unknown): string => {
 	return typeof other === 'string' && plain(value) === plain(other) ? value : plain(value);
 };
 
+interface Paragraph {
+	en: string;
+	es: string;
+}
+
+// Where each paragraph was before, or -1 if it is new
+const findOrigins = (before: Paragraph[], now: Paragraph[]) => {
+	const origins = now.map(() => -1);
+	const match = (isSame: (fresh: Paragraph, old: Paragraph, index: number, position: number) => boolean) => now.forEach((fresh, index) => {
+		if (origins[index] < 0) origins[index] = before.findIndex((old, position) => !origins.includes(position) && isSame(fresh, old, index, position));
+	});
+
+	match((fresh, old) => fresh.en === old.en && fresh.es === old.es);
+	match((fresh, old) => (!!fresh.en && fresh.en === old.en) || (!!fresh.es && fresh.es === old.es));
+	// Rewritten in both languages, but still next to the same paragraph
+	match((_, __, index, position) => (index ? origins[index - 1] >= 0 && origins[index - 1] === position - 1 : position === 0));
+	match((_, __, index, position) => (index < now.length - 1 ? origins[index + 1] === position + 1 : position === before.length - 1));
+	return origins;
+};
+
+// The most paragraphs that are still in the same order. The rest are the ones that moved.
+const findKept = (origins: number[]) => {
+	const runs: number[][] = [[]];
+	for (const origin of origins) {
+		if (origin < 0) continue;
+		const longest = runs.filter((run) => !run.length || run[run.length - 1] < origin).reduce((a, b) => (b.length > a.length ? b : a));
+		runs.push([...longest, origin]);
+	}
+	return runs.reduce((a, b) => (b.length > a.length ? b : a));
+};
+
 export const getChanges = (live: Content, current: Content): Changes => {
 	const list: Change[] = [];
 	const untranslated: string[] = [];
@@ -77,29 +108,39 @@ export const getChanges = (live: Content, current: Content): Changes => {
 		}
 	}
 
-	// Home paragraphs, which can also be added and deleted
-	const pairs = (content: Content) => content.en.home.paragraphs.map((en, index) => ({ en, es: content.es.home.paragraphs[index] ?? '' }));
+	// Home paragraphs, which can also be added, moved and deleted
+	const pairs = (content: Content): Paragraph[] => content.en.home.paragraphs.map((en, index) => ({ en, es: content.es.home.paragraphs[index] ?? '' }));
+	const path = ['home', 'paragraphs'];
 	const before = pairs(live);
 	const now = pairs(current);
-	for (let i = 0, j = 0; i < before.length || j < now.length;) {
-		const [old, fresh] = [before[i], now[j]];
-		const sameLength = before.length - i === now.length - j;
-		if (old && fresh && (sameLength || old.en === fresh.en || old.es === fresh.es)) {
-			const index = j;
-			compareBoth(`home, paragraph ${index + 1}`, (language) => ({ file: language, path: ['home', 'paragraphs', index] }), (_, language) => [old[language], fresh[language]]);
-			i++;
-			j++;
-		} else if (now.length - j > before.length - i) {
-			const index = j;
-			list.push({ title: 'new paragraph on home', now: describe(fresh.en || fresh.es), before: NOT_YET, undo: languages.map((file) => ({ op: 'remove', file, path: ['home', 'paragraphs'], index })) });
+	const origins = findOrigins(before, now);
+	const kept = findKept(origins);
+	// Right after the closest paragraph that came before it and is still in its place
+	const getPlace = (origin: number) => origins.indexOf(Math.max(...kept.filter((other) => other < origin))) + 1;
+
+	now.forEach((fresh, index) => {
+		const origin = origins[index];
+		const old = before[origin];
+		if (!old) {
+			list.push({ title: 'new paragraph on home', now: describe(fresh.en || fresh.es), before: NOT_YET, undo: languages.map((file) => ({ op: 'remove', file, path, index })) });
 			if (!fresh.es) untranslated.push('the new paragraph');
-			j++;
-		} else {
-			const index = j;
-			list.push({ title: 'deleted paragraph on home', now: describe(old.en), before: STILL, undo: languages.map((file) => ({ op: 'insert', file, path: ['home', 'paragraphs'], index, value: old[file] })) });
-			i++;
+			return;
 		}
-	}
+		if (!kept.includes(origin)) {
+			const place = getPlace(origin);
+			list.push({
+				title: 'moved paragraph on home',
+				now: describe(fresh.en || fresh.es),
+				before: `it was paragraph ${origin + 1}, now it's ${index + 1}.`,
+				undo: languages.map((file) => ({ op: 'move', file, path, index, to: place > index ? place - 1 : place })),
+			});
+		}
+		compareBoth(`home, paragraph ${index + 1}`, (language) => ({ file: language, path: [...path, index] }), (_, language) => [old[language], fresh[language]]);
+	});
+	before.forEach((old, origin) => {
+		if (origins.includes(origin)) return;
+		list.push({ title: 'deleted paragraph on home', now: describe(old.en), before: STILL, undo: languages.map((file) => ({ op: 'insert', file, path, index: getPlace(origin), value: old[file] })) });
+	});
 
 	// Projects and certifications
 	for (const [section, noun] of [['projects', 'project'], ['certifications', 'certification']] as const) {

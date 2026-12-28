@@ -3,9 +3,9 @@ import { upload } from '@/components/editor/store';
 import { fieldClassName } from '@/components/ui/field';
 import clsx from 'clsx';
 import { useEffect, useRef, useState } from 'react';
-import { LuArchive, LuArrowLeft, LuEye, LuEyeOff, LuPlus, LuStar, LuTrash2, LuUndo2 } from 'react-icons/lu';
+import { LuArchive, LuArrowDown, LuArrowLeft, LuArrowUp, LuEye, LuEyeOff, LuPlus, LuStar, LuTrash2, LuUndo2 } from 'react-icons/lu';
 
-const icons = { add: LuPlus, delete: LuTrash2, undo: LuUndo2, star: LuStar, archive: LuArchive, show: LuEye, hide: LuEyeOff, back: LuArrowLeft };
+const icons = { add: LuPlus, delete: LuTrash2, undo: LuUndo2, star: LuStar, archive: LuArchive, show: LuEye, hide: LuEyeOff, back: LuArrowLeft, up: LuArrowUp, down: LuArrowDown };
 
 interface ActionProps extends React.ComponentProps<'button'> {
 	children: string;

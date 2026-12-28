@@ -60,7 +60,7 @@ const Editor = () => {
 	return (
 		<>
 			<style>{`
-				[data-edit] { border-radius: 8px; cursor: pointer; outline-offset: 10px; }
+				[data-edit] { border-radius: 8px; cursor: pointer; outline-offset: 10px; scroll-margin: 50px; }
 				li > [data-edit] { outline: 2px solid var(--color-misty); }
 				li:has(> [data-edit]) { border-color: transparent; }
 				li:has(> [data-edit]):not(:first-child) { padding-top: 16px; }

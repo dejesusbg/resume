@@ -39,6 +39,14 @@ export const TextPanel = ({ content, locale, path }: PanelProps & { path: string
 	const list = keys.slice(0, -1);
 	const index = Number(keys[keys.length - 1]);
 
+	const move = (to: number) => {
+		const selected = [...list, to].join('.');
+		void save(languages.map((file) => ({ op: 'move', file, path: list, index, to })));
+		update({ selected });
+		// Keeps it on screen while it moves
+		document.querySelector(`[data-edit="${selected}"]`)?.scrollIntoView({ block: 'nearest' });
+	};
+
 	return (
 		<>
 			<div className="flex flex-col gap-1.5">
@@ -47,20 +55,26 @@ export const TextPanel = ({ content, locale, path }: PanelProps & { path: string
 			</div>
 			<LinkField />
 			{list[1] === 'paragraphs' && (
-				<div className="flex gap-5">
-					<Action icon="add" onClick={() => {
-						void save(languages.map((file) => ({ op: 'insert', file, path: list, index: index + 1, value: '' })));
-						update({ selected: [...list, index + 1].join('.') });
-					}}>
-						add a paragraph
-					</Action>
-					<DeleteAction key={path} onDelete={() => {
-						update({ selected: null });
-						void save(languages.map((file) => ({ op: 'remove', file, path: list, index })));
-					}}>
-						delete
-					</DeleteAction>
-				</div>
+				<>
+					<div className="flex gap-5">
+						<Action icon="up" disabled={index === 0} onClick={() => move(index - 1)}>move up</Action>
+						<Action icon="down" disabled={index === content.en.home.paragraphs.length - 1} onClick={() => move(index + 1)}>move down</Action>
+					</div>
+					<div className="flex gap-5">
+						<Action icon="add" onClick={() => {
+							void save(languages.map((file) => ({ op: 'insert', file, path: list, index: index + 1, value: '' })));
+							update({ selected: [...list, index + 1].join('.') });
+						}}>
+							add a paragraph
+						</Action>
+						<DeleteAction key={path} onDelete={() => {
+							update({ selected: null });
+							void save(languages.map((file) => ({ op: 'remove', file, path: list, index })));
+						}}>
+							delete
+						</DeleteAction>
+					</div>
+				</>
 			)}
 		</>
 	);
