@@ -117,6 +117,20 @@
       "date": "12/26"
     },
     {
+      "title": "Portfolio v3",
+      "description": "My previous site: a 3D badge you can spin around, with a few words on the back.",
+      "link": "https://v3.dejesusbg.me",
+      "tags": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "Model Viewer",
+        "Framer Motion"
+      ],
+      "date": "12/26"
+    },
+    {
       "title": "Neuroscience Song Recommendations",
       "description": "Matches songs by how the human brain would react to them, instead of relying on audio features.",
       "stat": "5x fewer artist repeats",
@@ -164,6 +178,19 @@
       "date": "05/26"
     },
     {
+      "title": "Portfolio v2",
+      "description": "The one with my name in huge serif letters and a long manifesto right below it.",
+      "link": "https://v2.dejesusbg.me",
+      "tags": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "Framer Motion"
+      ],
+      "date": "05/26"
+    },
+    {
       "title": "Academic Scheduling Redesign",
       "description": "Redesigned a university scheduling system for 30+ undergraduate programs and hit a usability score of 81 that most software never reaches.",
       "stat": "Meritorious Research Thesis",
@@ -207,6 +234,18 @@
         "Gemini API"
       ],
       "date": "09/25"
+    },
+    {
+      "title": "Portfolio v1",
+      "description": "The dark one, with my name on the left and everything else on the right.",
+      "link": "https://v1.dejesusbg.me",
+      "tags": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind"
+      ],
+      "date": "06/25"
     },
     {
       "title": "Blind-First Navigation App",

@@ -117,6 +117,20 @@
             "date": "12/26"
         },
         {
+            "title": "Portfolio v3",
+            "description": "Mi sitio anterior: una credencial 3D que puedes girar, con unas palabras en la parte de atrás.",
+            "link": "https://v3.dejesusbg.me",
+            "tags": [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Tailwind",
+                "Model Viewer",
+                "Framer Motion"
+            ],
+            "date": "12/26"
+        },
+        {
             "title": "Neuroscience Song Recommendations",
             "description": "Encuentra canciones similares teniendo en cuenta cómo el cerebro humano reaccionaría a ellas.",
             "stat": "5x menos artistas repetidos",
@@ -164,6 +178,19 @@
             "date": "05/26"
         },
         {
+            "title": "Portfolio v2",
+            "description": "El de mi nombre en letras serif enormes y un manifiesto largo justo debajo.",
+            "link": "https://v2.dejesusbg.me",
+            "tags": [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Tailwind",
+                "Framer Motion"
+            ],
+            "date": "05/26"
+        },
+        {
             "title": "Academic Scheduling Redesign",
             "description": "Rediseñé un sistema universitario de programación académica para 30+ programas de pregrado y logré un puntaje de usabilidad de 81 que casi ningún software alcanza.",
             "stat": "Tesis de grado meritoria",
@@ -207,6 +234,18 @@
                 "Gemini API"
             ],
             "date": "09/25"
+        },
+        {
+            "title": "Portfolio v1",
+            "description": "El oscuro, con mi nombre a la izquierda y todo lo demás a la derecha.",
+            "link": "https://v1.dejesusbg.me",
+            "tags": [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Tailwind"
+            ],
+            "date": "06/25"
         },
         {
             "title": "Blind-First Navigation App",
