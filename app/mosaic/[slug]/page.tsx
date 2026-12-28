@@ -3,6 +3,7 @@ import { Cover, EntryDate } from '@/components/sections/Mosaic';
 import Link, { Anchor, IconText } from '@/components/ui/Link';
 import MarkdownRaw from '@/components/ui/MarkdownRaw';
 import { getEntries, getEntryText } from '@/lib/content';
+import { getPageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -25,10 +26,8 @@ const getArticle = async ({ params }: ArticlePageProps) => {
 export async function generateMetadata(props: ArticlePageProps): Promise<Metadata> {
 	const { slug, title, line, date, image } = await getArticle(props);
 	return {
-		description: line,
-		alternates: { canonical: `/mosaic/${slug}` },
-		openGraph: { title, description: line, url: `/mosaic/${slug}`, type: 'article', ...(image ? { images: [image] } : {}) },
-		twitter: { title, description: line, ...(image ? { images: [image] } : {}) },
+		// The site shows its text in lowercase through CSS, which shared links and results don't have
+		...(await getPageMetadata({ path: `/mosaic/${slug}`, title: title.toLowerCase(), description: line.toLowerCase(), image, type: 'article' })),
 		...(date ? {} : { robots: { index: false } }),
 	};
 }

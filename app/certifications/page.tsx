@@ -3,18 +3,14 @@ import Link from '@/components/ui/Link';
 import { CertificationProps } from '@/i18n/locale';
 import { sortByDate, withIndex } from '@/lib/content';
 import Wordmark from '@/components/ui/Wordmark';
+import { getPageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('meta');
-	return {
-		description: t('certificationsDescription'),
-		alternates: { canonical: '/certifications' },
-		openGraph: { title: t('certificationsTitle'), description: t('certificationsDescription'), url: '/certifications' },
-		twitter: { title: t('certificationsTitle'), description: t('certificationsDescription') },
-	};
+	return getPageMetadata({ path: '/certifications', title: t('certificationsTitle'), description: t('certificationsDescription') });
 }
 
 export default function CertificationsPage() {

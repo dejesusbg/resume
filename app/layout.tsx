@@ -2,6 +2,7 @@ import { Editor } from '@/components/editor';
 import Background from '@/components/ui/Background';
 import { Anchor } from '@/components/ui/Link';
 import Nav from '@/components/ui/Nav';
+import { getPageMetadata } from '@/lib/metadata';
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -18,39 +19,18 @@ export const viewport: Viewport = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-	const locale = await getLocale();
 	const t = await getTranslations('meta');
-	const title = t('title');
-	const description = t('description');
-	const ogLocale = locale === 'es' ? 'es_CO' : 'en_US';
 
 	return {
+		...(await getPageMetadata({ path: '/', title: t('title'), description: t('description'), short: t('short') })),
 		metadataBase: new URL(siteUrl),
-		// The same short title on every tab. Search results and shared links use the ones in openGraph
+		// The same short title on every tab. Google picks its headline from this, the heading and the shared-link title
 		title: (await getTranslations('home'))('title'),
-		description,
 		keywords: t.raw('keywords') as string[],
 		authors: [{ name: 'Ricardo Barrios', url: siteUrl }],
 		creator: 'Ricardo Barrios',
-		alternates: { canonical: '/' },
 		robots: { index: true, follow: true },
 		verification: { google: 'vqx-Wti_1o3syLsn9gCEvCMAQoDXVuNF9b60hPtMiZc' },
-		openGraph: {
-			title,
-			description: t('short'),
-			type: 'website',
-			url: '/',
-			siteName: 'Ricardo Barrios',
-			locale: ogLocale,
-			alternateLocale: locale === 'es' ? 'en_US' : 'es_CO',
-			images: [{ url: t('thumbnail'), width: 1200, height: 630, alt: t('alt') }],
-		},
-		twitter: {
-			card: 'summary_large_image',
-			title,
-			description: t('short'),
-			images: [{ url: t('thumbnail'), alt: t('alt') }],
-		},
 	};
 }
 

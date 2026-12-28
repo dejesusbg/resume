@@ -3,18 +3,14 @@ import { Featured } from '@/components/sections/Projects';
 import MarkdownRaw from '@/components/ui/MarkdownRaw';
 import Wordmark from '@/components/ui/Wordmark';
 import { editable } from '@/lib/editable';
+import { getPageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('meta');
-	return {
-		description: t('projectsDescription'),
-		alternates: { canonical: '/projects' },
-		openGraph: { title: t('projectsTitle'), description: t('projectsDescription'), url: '/projects' },
-		twitter: { title: t('projectsTitle'), description: t('projectsDescription') },
-	};
+	return getPageMetadata({ path: '/projects', title: t('projectsTitle'), description: t('projectsDescription') });
 }
 
 export default function ProjectsPage() {

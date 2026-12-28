@@ -3,18 +3,14 @@ import { Archive } from '@/components/sections/Projects';
 import MarkdownRaw from '@/components/ui/MarkdownRaw';
 import Wordmark from '@/components/ui/Wordmark';
 import { editable } from '@/lib/editable';
+import { getPageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('meta');
-	return {
-		description: t('archiveDescription'),
-		alternates: { canonical: '/archive' },
-		openGraph: { title: t('archiveTitle'), description: t('archiveDescription'), url: '/archive' },
-		twitter: { title: t('archiveTitle'), description: t('archiveDescription') },
-	};
+	return getPageMetadata({ path: '/archive', title: t('archiveTitle'), description: t('archiveDescription') });
 }
 
 export default function ArchivePage() {
