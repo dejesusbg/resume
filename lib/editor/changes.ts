@@ -185,7 +185,7 @@ export const getChanges = (live: Content, current: Content): Changes => {
 	let drafts = 0;
 	current.mosaic.forEach((entry, index) => {
 		const old = live.mosaic.find(({ slug }) => slug === entry.slug);
-		const title = entry.en.title || entry.es.title;
+		const title = entry.en.title;
 
 		if (!entry.date) {
 			if (old?.date) list.push({ title: 'taken off mosaic', now: title, before: STILL, undo: [{ op: 'set', file: 'mosaic', path: [index, 'date'], value: old.date }] });
@@ -194,11 +194,19 @@ export const getChanges = (live: Content, current: Content): Changes => {
 		}
 		if (!old?.date) {
 			list.push({ title: 'new in mosaic', now: title, before: NOT_YET, undo: [{ op: 'set', file: 'mosaic', path: [index, 'date'], value: null }] });
-			if (!entry.es.title || !entry.es.line || (!entry.link && !entry.es.body)) untranslated.push(title);
+			if (!entry.es.line || (!entry.link && !entry.es.body)) untranslated.push(title);
 			return;
 		}
 		for (const key of ['link', 'image'] as const) compare(`${title}, ${key}`, 'mosaic', [index, key], old[key], entry[key]);
-		for (const key of ['title', 'line', 'body'] as const) {
+		if (!same(old.en.title, entry.en.title)) {
+			list.push({
+				title: `${title}, title`,
+				now: title,
+				before: `before: ${old.en.title}`,
+				undo: languages.map((language) => ({ op: 'set', file: 'mosaic', path: [index, language, 'title'], value: old[language].title })),
+			});
+		}
+		for (const key of ['line', 'body'] as const) {
 			compareBoth(`${title}, ${names[key] ?? key}`, (language) => ({ file: 'mosaic', path: [index, language, key] }), (_, language) => [old[language][key], entry[language][key]]);
 		}
 	});

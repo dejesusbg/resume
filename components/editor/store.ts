@@ -1,5 +1,5 @@
 'use client';
-import { Content, applyOps, Op, Path, Value } from '@/lib/editor/ops';
+import { Content, applyOps, languages, Op, Path, Value } from '@/lib/editor/ops';
 import type { EditorState } from '@/lib/editor/server';
 import { useSyncExternalStore } from 'react';
 
@@ -139,6 +139,10 @@ export const save = (ops: Op[], now = false) => {
 
 export const set = (file: 'en' | 'es' | 'mosaic' | 'both', path: Path, value?: Value, now?: boolean) =>
 	save((file === 'both' ? (['en', 'es'] as const) : [file]).map((name) => ({ op: 'set', file: name, path, value })), now);
+
+// A title in mosaic is the same in both languages
+export const setMosaicTitle = (position: number, title: string) =>
+	save(languages.map((language) => ({ op: 'set', file: 'mosaic', path: [position, language, 'title'], value: title })));
 
 // The content may have changed in another tab or by hand
 export const reload = () => {

@@ -3,7 +3,7 @@ import { getToday } from '@/components/editor/Add';
 import { Action, checkDate, DeleteAction, Divider, Field, Hint, ImagePicker, Label } from '@/components/editor/Controls';
 import { fromHref, toHref } from '@/components/editor/markdown';
 import RichText from '@/components/editor/RichText';
-import { Content, publish, save, set, update, useEditor } from '@/components/editor/store';
+import { Content, publish, save, set, setMosaicTitle, update, useEditor } from '@/components/editor/store';
 import { Cover } from '@/components/sections/Mosaic';
 import { fieldClassName } from '@/components/ui/field';
 import Link from '@/components/ui/Link';
@@ -153,7 +153,7 @@ export const EntryPanel = ({ content, locale, slug }: PanelProps & { slug: strin
 	const show = async () => {
 		const { title, line, body } = entry.en;
 		if (!title || !line || (isArticle ? !body : entry.link === 'https://')) {
-			setHint(`in english, it needs a title, one line for mosaic and ${isArticle ? 'some text' : 'a link'} first.`);
+			setHint(`it needs a title${isArticle ? '' : ', a link'} and, in english, one line for mosaic${isArticle ? ' and some text' : ''} first.`);
 			return;
 		}
 		setHint(null);
@@ -185,7 +185,7 @@ export const EntryPanel = ({ content, locale, slug }: PanelProps & { slug: strin
 		<Fragment key={`${slug}.${locale}`}>
 			{isOpen ? (
 				<>
-					<p>click anywhere in the article and type. the title too.</p>
+					<p>click anywhere in the article and type. the title too, which is the same in both languages.</p>
 					<div className="flex flex-col gap-1.5">
 						<Label>add to the article</Label>
 						<div className="flex gap-5">
@@ -202,18 +202,16 @@ export const EntryPanel = ({ content, locale, slug }: PanelProps & { slug: strin
 					{(link || isLinking) && <LinkField />}
 					<Divider />
 				</>
-			) : (
-				<>
-					{isArticle && <Link href={`/mosaic/${slug}`}>open the article</Link>}
-					<Field label="title" autoFocus value={text.title} onChange={(value) => setText('title', value)} />
-				</>
-			)}
-			<Field label="one line for mosaic" multiline value={text.line} onChange={(value) => setText('line', value)} />
-			{!isArticle && (
+			) : isArticle && <Link href={`/mosaic/${slug}`}>open the article</Link>}
+			<Field label="one line for mosaic" multiline autoFocus={!isOpen} value={text.line} onChange={(value) => setText('line', value)} />
+			{!isOpen && (
 				<>
 					<Divider />
 					<Hint>the rest is the same in both languages, so you only set it once.</Hint>
-					<Field label="link" exact value={fromHref(entry.link)} normalize={cleanHref} onChange={(value) => set('mosaic', [position, 'link'], toHref(value) || 'https://')} />
+					<Field label="title" value={text.title} check={(value) => (value.trim() ? null : 'it needs a title')} onChange={(value) => setMosaicTitle(position, value)} />
+					{!isArticle && (
+						<Field label="link" exact value={fromHref(entry.link)} normalize={cleanHref} onChange={(value) => set('mosaic', [position, 'link'], toHref(value) || 'https://')} />
+					)}
 				</>
 			)}
 			<div className="flex flex-col gap-1.5">

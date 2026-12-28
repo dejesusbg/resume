@@ -2,7 +2,7 @@
 import { DeleteAction } from '@/components/editor/Controls';
 import { Block, createBlock, toBlocks, toBody } from '@/components/editor/markdown';
 import RichText from '@/components/editor/RichText';
-import { set, update, useEditor } from '@/components/editor/store';
+import { set, setMosaicTitle, update, useEditor } from '@/components/editor/store';
 import { Cover, EntryDate } from '@/components/sections/Mosaic';
 import { EntryProps } from '@/i18n/locale';
 import clsx from 'clsx';
@@ -121,9 +121,9 @@ const EditableArticle = ({ entry, position, index, locale }: EditableArticleProp
 					label="title"
 					placeholder="title"
 					value={title}
-					onChange={(text) => set('mosaic', [position, locale, 'title'], text)}
+					onChange={(text) => setMosaicTitle(position, text)}
 					onEnter={(before) => {
-						set('mosaic', [position, locale, 'title'], before);
+						void setMosaicTitle(position, before);
 						setFocus({ id: latest.current[0].id, at: 0 });
 					}}
 					className={clsx(outline, 'font-semibold text-[30px]/[38px] tracking-tighter text-ebony text-balance')}
