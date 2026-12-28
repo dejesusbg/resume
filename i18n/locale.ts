@@ -67,6 +67,7 @@ export interface MessagesProps {
 		projects: string;
 		contact: string;
 		mosaic: string;
+		missing: string;
 	};
 	home: {
 		title: string;
