@@ -47,12 +47,13 @@
     "link": "https://transformer-circuits.pub",
     "en": {
       "title": "Transformer Circuits Thread",
-      "line": "Research into what actually happens inside a language model."
+      "line": "anthropic's research into what actually happens inside a language model."
     },
     "es": {
       "title": "Transformer Circuits Thread",
-      "line": "Investigación sobre lo que realmente pasa dentro de un modelo de lenguaje."
-    }
+      "line": "investigaciones de anthropic sobre lo que pasa dentro de un modelo de lenguaje."
+    },
+    "image": "/images/14b3ec477798.webp"
   },
   {
     "slug": "redesigning-a-system-for-30-programs",
