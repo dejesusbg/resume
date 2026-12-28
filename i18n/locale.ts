@@ -1,12 +1,6 @@
 export const locales = ['en', 'es'];
 export const defaultLocale = 'en';
 
-export interface CredentialProps {
-	title: string;
-	institution: string;
-	logo: string;
-}
-
 export interface ProjectProps {
 	title: string;
 	description: string;
@@ -27,61 +21,105 @@ export interface CertificationProps {
 	date: string;
 }
 
+export interface EntryTextProps {
+	title: string;
+	line: string;
+	body?: string;
+}
+
+export interface EntryProps {
+	slug: string;
+	date: string | null;
+	// The date it had before it went back to being a draft
+	published?: string;
+	link?: string;
+	image?: string;
+	en: EntryTextProps;
+	es: EntryTextProps;
+}
+
 export interface MetaProps {
 	title: string;
 	description: string;
 	short: string;
 	jobTitle: string;
 	alt: string;
+	projectsTitle: string;
+	projectsDescription: string;
 	archiveTitle: string;
 	archiveDescription: string;
 	certificationsTitle: string;
 	certificationsDescription: string;
+	contactTitle: string;
+	contactDescription: string;
+	mosaicTitle: string;
+	mosaicDescription: string;
 	keywords: string[];
 	thumbnail: string;
 }
 
 export interface MessagesProps {
 	meta: MetaProps;
-	hero: {
+	nav: {
+		label: string;
 		skip: string;
-		alt: string;
-		texture: string;
-		model: string;
+		home: string;
+		projects: string;
+		contact: string;
+		mosaic: string;
+	};
+	home: {
+		title: string;
+		paragraphs: string[];
+		contact: string;
 		cta: string;
+		resume: string;
+		credits: string;
 		language: string;
 		code: string;
-		loading: string;
 	};
-	about: {
-		heading: string;
+	projectsPage: {
+		title: string;
 		body: string;
-		credentials: CredentialProps[];
-		resume: string;
-		cta: string;
-	};
-	featured: {
-		heading: string;
-		body: string;
-		cta: string;
-		contact: string;
-	};
-	footer: {
-		heading: string;
-		body: string;
-		back: string;
-		scroll: string;
+		open: string;
+		close: string;
 	};
 	archive: {
 		heading: string;
-		columns: string[];
 		source: string;
 		demo: string;
+		thesis: string;
 	};
 	certificationsPage: {
-		heading: string;
-		columns: string[];
+		title: string;
 		verify: string;
+	};
+	contactPage: {
+		title: string;
+		body: string;
+		email: string;
+		emailPlaceholder: string;
+		message: string;
+		messagePlaceholder: string;
+		send: string;
+		sending: string;
+		sent: string;
+		failed: string;
+		postscript: string;
+	};
+	mosaicPage: {
+		title: string;
+		body: string;
+		empty: string;
+		draft: string;
+		back: string;
+		next: string;
+	};
+	badge: {
+		alt: string;
+		texture: string;
+		model: string;
+		loading: string;
 	};
 	projects: ProjectProps[];
 	certifications: CertificationProps[];

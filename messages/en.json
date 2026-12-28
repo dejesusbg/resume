@@ -5,7 +5,7 @@
     "short": "Systems engineer focused on UX research and applied ML, building helpful digital experiences.",
     "jobTitle": "Systems Engineer",
     "alt": "Ricardo Barrios, systems engineer focused on UX research and applied machine learning",
-    "archiveTitle": "Projects",
+    "archiveTitle": "Project archive",
     "archiveDescription": "A complete archive of Ricardo Barrios' projects: AI tools, web apps, accessibility, algorithms and academic software, with source code and live demos.",
     "certificationsTitle": "Certifications",
     "certificationsDescription": "Ricardo Barrios' certifications in AI engineering, Claude and Model Context Protocol, each with a link to verify it.",
@@ -22,70 +22,100 @@
       "portfolio",
       "Colombia"
     ],
-    "thumbnail": "/thumbnail.png"
+    "thumbnail": "/thumbnail.png",
+    "projectsTitle": "My projects",
+    "projectsDescription": "Ricardo Barrios' main projects: a voice-driven Mac app, song recommendations based on neuroscience, a university scheduling redesign and navigation for visually impaired users.",
+    "contactTitle": "Contact me",
+    "contactDescription": "Write to Ricardo Barrios about a role, a side quest or anything else.",
+    "mosaicTitle": "Mosaic",
+    "mosaicDescription": "Things Ricardo Barrios wrote, and things by others worth going back to."
   },
-  "hero": {
+  "nav": {
+    "label": "Main",
     "skip": "Skip to content",
-    "alt": "Interactive 3D ID badge for Ricardo Barrios García, UX Research + Applied ML (@dejesusbg), based in Colombia. Front side shows photo and primary role details. Back side reads: Loosely sketched in Figma and coded in Visual Studio Code by yours truly. Built with Next.js and Tailwind CSS, deployed with Netlify. All text is set in the Inter and Instrument Serif typefaces.",
-    "texture": "/texture.webp",
-    "model": "/tag.glb",
-    "cta": "See what I've built",
-    "language": "Español",
-    "code": "es",
-    "loading": "Loading badge"
+    "home": "Home",
+    "projects": "My projects",
+    "contact": "Contact me",
+    "mosaic": "Mosaic"
   },
-  "about": {
-    "heading": "About",
-    "body": "I learned to [code](https://en.wikipedia.org/wiki/Web_development) just to build websites, and now [understanding](https://en.wikipedia.org/wiki/User_experience) how [people and machines](https://transformer-circuits.pub/2026/workspace/) behave is the part of [engineering](https://en.wikipedia.org/wiki/Software_engineering) I'm best at.",
-    "credentials": [
-      {
-        "title": "Systems Engineering",
-        "institution": "Universidad del Magdalena",
-        "logo": "/unimagdalena.png"
-      },
-      {
-        "title": "Applied AI Engineering",
-        "institution": "Claude Academy",
-        "logo": "/claude.png"
-      }
+  "home": {
+    "title": "ricardo",
+    "paragraphs": [
+      "I love to build experiences that help others.",
+      "I learned to [code](https://en.wikipedia.org/wiki/Web_development) just to build websites, and now understanding how [people and machines](https://transformer-circuits.pub/2026/workspace/) behave is the part of engineering I'm best at.",
+      "I studied systems engineering at [Universidad del Magdalena](https://www.unimagdalena.edu.co). For my thesis I [redesigned the scheduling system](https://hdl.handle.net/20.500.14923/25334) behind 30+ undergraduate programs, and it hit a usability score of 81 that most software never reaches. Then came [applied AI engineering](/certifications) at Claude Academy.",
+      "Lately I've been building [Ditto](https://github.com/dejesusbg/ditto), a Mac app where you hold a key, say anything, and it gets done. Also [matching songs](https://github.com/dejesusbg/spotimind) by how the human brain would react to them, and a [money tracker](https://usebalance.netlify.app) that lives only on your phone.",
+      "Before that, I made [voice-guided navigation](https://github.com/dejesusbg/truenavi) for visually impaired people with a team of four, a model that tells [a ripe mango from a rotten one](https://github.com/dejesusbg/mangifera), a [cardboard robot](https://github.com/dejesusbg/ecobot) that lectures students about recycling and means it, and a bot that [plays a word game](https://github.com/dejesusbg/wordflow-bot) for me, because losing is not an option.",
+      "Open to user research and machine learning roles, and being convinced otherwise. Always up for side quests.",
+      "If you've read this far, say something ;)"
     ],
+    "contact": "Contact me",
+    "cta": "Full résumé",
     "resume": "/Resume_Ricardo_Barrios.pdf",
-    "cta": "View full résumé"
+    "credits": "Loosely sketched in [Figma](https://www.figma.com) and coded in [Visual Studio Code](https://code.visualstudio.com) by yours truly. Built with [Next.js](https://nextjs.org) and [Tailwind CSS](https://tailwindcss.com), deployed with [Netlify](https://www.netlify.com). All text is set in the [Inter](https://rsms.me/inter/) typeface.",
+    "language": "Español",
+    "code": "es"
   },
-  "featured": {
-    "heading": "Featured projects",
+  "projectsPage": {
+    "title": "projects",
     "body": "So, what do you want to see?",
-    "cta": "View full archive",
-    "contact": "Contact me"
-  },
-  "footer": {
-    "heading": "If you've read this far, say something ;)",
-    "body": "Open to [user research](https://en.wikipedia.org/wiki/User_experience) and [machine learning](https://en.wikipedia.org/wiki/Machine_learning) roles, and being convinced otherwise. Always up for [side quests](https://en.wikipedia.org/wiki/Start_up).",
-    "back": "Back to home",
-    "scroll": "Scroll to top"
+    "open": "See the archive",
+    "close": "Hide the archive"
   },
   "archive": {
     "heading": "Project archive",
-    "columns": [
-      "Year",
-      "Project",
-      "Tags",
-      "Link"
-    ],
     "source": "Source code",
-    "demo": "Live demo"
+    "demo": "Live demo",
+    "thesis": "Read the thesis"
   },
   "certificationsPage": {
-    "heading": "Certifications",
-    "columns": [
-      "Year",
-      "Certification",
-      "Tags",
-      "Link"
-    ],
+    "title": "certifications",
     "verify": "Verification"
   },
+  "contactPage": {
+    "title": "contact",
+    "body": "A role, a side quest, or something you think I got wrong. It all lands in my inbox.",
+    "email": "Your email",
+    "emailPlaceholder": "you@email.com",
+    "message": "Your message",
+    "messagePlaceholder": "so, i was thinking...",
+    "send": "Send it",
+    "sending": "Sending...",
+    "sent": "Got it. I'll write back soon.",
+    "failed": "That didn't go through. Your message is still here, so try again or [email me](mailto:dejesusbg5@gmail.com).",
+    "postscript": "P.S: if forms aren't your thing, [email me](mailto:dejesusbg5@gmail.com) or find me on [LinkedIn](https://www.linkedin.com/in/dejesusbg)."
+  },
+  "mosaicPage": {
+    "title": "mosaic",
+    "body": "Things I wrote, and things by others I keep going back to.",
+    "empty": "Nothing here yet. Soon.",
+    "draft": "Draft",
+    "back": "Back to mosaic",
+    "next": "Next: {title}"
+  },
+  "badge": {
+    "alt": "Interactive 3D ID badge for Ricardo Barrios García, UX Research + Applied ML (@dejesusbg), based in Colombia. Front side shows photo and primary role details. Back side reads: Loosely sketched in Figma and coded in Visual Studio Code by yours truly. Built with Next.js and Tailwind CSS, deployed with Netlify. All text is set in the Inter and Instrument Serif typefaces.",
+    "texture": "/texture.webp",
+    "model": "/tag.glb",
+    "loading": "Loading badge"
+  },
   "projects": [
+    {
+      "title": "Ditto",
+      "description": "Hold a key, say anything, and it gets done, flawlessly. A Mac app for doing things out loud while you carry on.",
+      "stat": "Free & open source",
+      "link": "https://github.com/dejesusbg/ditto",
+      "imageSrc": "/shortcuts.webp",
+      "tags": [
+        "Swift",
+        "Whisper",
+        "MLX",
+        "Claude",
+        "CLI"
+      ],
+      "featured": true,
+      "date": "12/26"
+    },
     {
       "title": "Neuroscience Song Recommendations",
       "description": "Matches songs by how the human brain would react to them, instead of relying on audio features.",
@@ -108,7 +138,7 @@
       "title": "Offline Money Tracker",
       "description": "A money tracker that lives only on your phone, logs a peso in three taps, and finally answers where it all went.",
       "stat": "Works offline",
-      "link": "https://dejesusbg-balance.netlify.app",
+      "link": "https://usebalance.netlify.app",
       "tags": [
         "Next.js",
         "React",
@@ -119,17 +149,6 @@
         "Claude Code"
       ],
       "date": "10/26"
-    },
-    {
-      "title": "Páramo Ring",
-      "description": "Tiny webring for Colombian builders, the old-web way.",
-      "link": "https://github.com/dejesusbg/paramo-ring",
-      "tags": [
-        "JavaScript",
-        "GitHub Actions",
-        "Claude Code"
-      ],
-      "date": "09/26"
     },
     {
       "title": "Proactive Contextual Assistant",
@@ -412,29 +431,29 @@
   "certifications": [
     {
       "title": "Introduction to Model Context Protocol",
-      "description": "Go past the basics of MCP with sampling, progress notifications, roots and transports, to build servers ready for production.",
+      "description": "Build MCP servers and clients in Python, giving Claude the tools, resources and prompts it needs to work with other services.",
       "issuer": "Anthropic Academy",
       "link": "https://academy.claude.com/verify/4c4c2edccf350a549de45e6dbdf48827",
-      "tags": [
-        "Python SDK",
-        "Sampling",
-        "Notifications",
-        "Roots",
-        "Transports"
-      ],
-      "date": "09/26"
-    },
-    {
-      "title": "Model Context Protocol: Advanced Topics",
-      "description": "Build applications on the Claude API, from prompt engineering and evaluation to tool use, retrieval and agentic workflows.",
-      "issuer": "Anthropic Academy",
-      "link": "https://academy.claude.com/verify/7179f39c9ec5af54d07cf78153a0b21b",
       "tags": [
         "Claude Code",
         "Python SDK",
         "Tools",
         "Resources",
         "Prompts"
+      ],
+      "date": "09/26"
+    },
+    {
+      "title": "Model Context Protocol: Advanced Topics",
+      "description": "Go past the basics of MCP with sampling, progress notifications, roots and transports, to build servers ready for production.",
+      "issuer": "Anthropic Academy",
+      "link": "https://academy.claude.com/verify/7179f39c9ec5af54d07cf78153a0b21b",
+      "tags": [
+        "Python SDK",
+        "Sampling",
+        "Notifications",
+        "Roots",
+        "Transports"
       ],
       "date": "09/26"
     },

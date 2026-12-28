@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "a-robot-made-of-cardboard",
+    "date": null,
+    "en": {
+      "title": "A robot made of cardboard",
+      "line": "Cardboard, plastic bottles and an old phone screen, lecturing students about recycling.",
+      "body": "It started with cardboard, plastic bottles and an old phone screen. It ended up [lecturing students about recycling](https://github.com/dejesusbg/ecobot), and meaning it.\n\n## Subheadings look like this\n\n[Your story goes here.]"
+    },
+    "es": {
+      "title": "Un robot hecho de cartón",
+      "line": "Cartón, botellas de plástico y la pantalla de un celular viejo, enseñando sobre reciclaje.",
+      "body": "Empezó con cartón, botellas de plástico y la pantalla de un celular viejo. Terminó [enseñando sobre reciclaje](https://github.com/dejesusbg/ecobot), y poniéndolo en práctica.\n\n## Los subtítulos se ven así\n\n[Tu historia va aquí.]"
+    }
+  },
+  {
+    "slug": "what-a-song-does-to-your-brain",
+    "date": null,
+    "en": {
+      "title": "What a song does to your brain",
+      "line": "Matching songs by how a brain would respond to them, instead of by how they sound.",
+      "body": "[Your story goes here.]"
+    },
+    "es": {
+      "title": "Lo que una canción le hace a tu cerebro",
+      "line": "Encontrar canciones similares por cómo respondería un cerebro, en vez de por cómo suenan.",
+      "body": "[Tu historia va aquí.]"
+    }
+  },
+  {
+    "slug": "transformer-circuits-thread",
+    "date": null,
+    "link": "https://transformer-circuits.pub",
+    "en": {
+      "title": "Transformer Circuits Thread",
+      "line": "Research into what actually happens inside a language model."
+    },
+    "es": {
+      "title": "Transformer Circuits Thread",
+      "line": "Investigación sobre lo que realmente pasa dentro de un modelo de lenguaje."
+    }
+  },
+  {
+    "slug": "redesigning-a-system-for-30-programs",
+    "date": null,
+    "en": {
+      "title": "Redesigning a system for 30+ programs",
+      "line": "What it took to get a scheduling system to a usability score of 81.",
+      "body": "[Your story goes here.]"
+    },
+    "es": {
+      "title": "Rediseñar un sistema para 30+ programas",
+      "line": "Lo que tomó llevar un sistema de programación académica a un puntaje de usabilidad de 81.",
+      "body": "[Tu historia va aquí.]"
+    }
+  },
+  {
+    "slug": "the-3d-badge-that-used-to-live-here",
+    "date": null,
+    "en": {
+      "title": "The 3D badge that used to live here",
+      "line": "How the old homepage badge was made, and why it left.",
+      "body": "[Your story goes here.]"
+    },
+    "es": {
+      "title": "El carnet 3D que vivía aquí",
+      "line": "Cómo se hizo el viejo carnet de la página de inicio, y por qué se fue.",
+      "body": "[Tu historia va aquí.]"
+    }
+  }
+]
