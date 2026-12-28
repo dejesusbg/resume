@@ -82,7 +82,7 @@
     },
     "contactPage": {
         "title": "contacto",
-        "body": "Un trabajo, una side quest o algo en lo que creas que me equivoqué. Todo llega a mi correo.",
+        "body": "un trabajo, una side quest o cualquier otra cosa.",
         "email": "Tu correo",
         "emailPlaceholder": "tu@correo.com",
         "message": "Tu mensaje",
@@ -110,8 +110,8 @@
     "projects": [
         {
             "title": "Ditto",
-            "description": "Mantén una tecla, di lo que sea y se hace, sin fallas. Una app para Mac para hacer cosas en voz alta mientras sigues en lo tuyo.",
-            "stat": "Gratis y de código abierto",
+            "description": "mantén una tecla, di lo que sea y se hace, sin fallas. una alternativa a skydive y heyclicky.",
+            "stat": "código abierto",
             "link": "https://github.com/dejesusbg/ditto",
             "imageSrc": "/photos.webp",
             "tags": [
@@ -126,7 +126,7 @@
         },
         {
             "title": "portfolio (v3)",
-            "description": "Mi sitio anterior: una credencial 3D que puedes girar, con unas palabras en la parte de atrás.",
+            "description": "incluye una credencial 3d interactiva que puedes girar.",
             "link": "https://v3.dejesusbg.me",
             "tags": [
                 "Next.js",
@@ -141,7 +141,7 @@
         {
             "title": "spotimind",
             "description": "Encuentra canciones similares teniendo en cuenta cómo el cerebro humano reaccionaría a ellas.",
-            "stat": "5x menos artistas repetidos",
+            "stat": "5x más variedad de artistas",
             "link": "https://github.com/dejesusbg/spotimind",
             "imageSrc": "/images/music.webp",
             "tags": [
@@ -158,7 +158,7 @@
         },
         {
             "title": "balance",
-            "description": "Un control de dinero que vive solo en tu celular, anota un peso en tres toques y por fin responde a dónde se fue todo.",
+            "description": "un control de gastos sin conexión que vive solo en tu celular, para que veas en qué se te va el dinero.",
             "stat": "Funciona sin conexión",
             "link": "https://usebalance.netlify.app",
             "tags": [
@@ -174,7 +174,7 @@
         },
         {
             "title": "wade",
-            "description": "Un asistente en la barra de menú que solo interrumpe cuando el modelo sabe que estás atascado, a diferencia de lo que solía hacer Clippy.",
+            "description": "un asistente proactivo en la barra de menú que solo habla cuando el modelo sabe que estás atascado, a diferencia de clippy.",
             "stat": "En progreso",
             "tags": [
                 "Swift",
@@ -187,7 +187,7 @@
         },
         {
             "title": "portfolio (v2)",
-            "description": "El de mi nombre en letras serif enormes y un manifiesto largo justo debajo.",
+            "description": "muestra letras serif enormes y un manifiesto largo.",
             "link": "https://v2.dejesusbg.me",
             "tags": [
                 "Next.js",
@@ -218,7 +218,7 @@
         },
         {
             "title": "ecobot",
-            "description": "Un robot hecho de cartón, botellas de plástico y la pantalla de un celular viejo, que enseña sobre reciclaje y lo pone en práctica.",
+            "description": "un robot hecho de cartón, botellas de plástico y la pantalla de un celular, que les enseña a los estudiantes sobre reciclaje.",
             "stat": "Admirado por estudiantes",
             "link": "https://github.com/dejesusbg/ecobot",
             "tags": [
@@ -232,7 +232,7 @@
         },
         {
             "title": "shorts",
-            "description": "Le das un archivo JSON y te devuelve un corto terminado: guion, narración, escenas y música, listo.",
+            "description": "generador de shorts de youtube hechos con ia, con imágenes, voz en off y música.",
             "stat": "Generación en menos de 3 minutos",
             "link": "https://github.com/dejesusbg/shorts",
             "tags": [
@@ -245,7 +245,7 @@
         },
         {
             "title": "portfolio (v1)",
-            "description": "El oscuro, con mi nombre a la izquierda y todo lo demás a la derecha.",
+            "description": "muestra un diseño de dos columnas inspirado en brittany chiang.",
             "link": "https://v1.dejesusbg.me",
             "tags": [
                 "Next.js",
@@ -269,15 +269,15 @@
                 "MongoDB",
                 "Node.js",
                 "Expo",
-                "Docker",
-                "Express"
+                "Docker"
             ],
             "featured": true,
-            "date": "03/25"
+            "date": "03/25",
+            "stat": "manos libres"
         },
         {
             "title": "ecommerce",
-            "description": "Un backend de e-commerce con servicios de producto, pedidos, inventario y pagos, con caché y seguridad en el API gateway.",
+            "description": "un backend de microservicios dividido en productos, pedidos, inventario y pagos, con caché y seguridad en el api gateway.",
             "link": "https://github.com/dejesusbg/ecommerce",
             "tags": [
                 "Spring Boot",
@@ -295,7 +295,7 @@
         },
         {
             "title": "ingnova",
-            "description": "El primer sitio web de INGNOVA SAS, tan moderno y sencillo que hasta ellos mismos lo actualizan.",
+            "description": "su primer sitio web corporativo de ingeniería, tan sencillo que ellos mismos lo actualizan.",
             "stat": "Primer resultado en Google",
             "link": "https://rdingnova.com.co/",
             "tags": [
@@ -310,7 +310,7 @@
         },
         {
             "title": "mangifera",
-            "description": "Modelos de visión por computadora que distinguen un mango maduro de uno podrido, optimizando así los procesos agrícolas.",
+            "description": "modelos de visión por computadora que distinguen un mango maduro de uno podrido, lo cual ayudaría a optimizar los procesos agrícolas.",
             "stat": "~99% de precisión",
             "link": "https://github.com/dejesusbg/mangifera",
             "tags": [
@@ -323,8 +323,8 @@
         },
         {
             "title": "wordflow",
-            "description": "Un script que juega un juego de palabras en línea por ti, ya que perder no es una opción.",
-            "link": "https://github.com/dejesusbg/wordflow-bot",
+            "description": "un script que juega un juego de palabras en línea por ti, porque perder es opcional.",
+            "link": "https://github.com/dejesusbg/wordflow",
             "tags": [
                 "JavaScript"
             ],
@@ -353,7 +353,7 @@
         },
         {
             "title": "educadata",
-            "description": "Una plataforma en la que docentes y padres pueden conocer las notas y el progreso de un estudiante.",
+            "description": "un software de seguimiento donde docentes y padres pueden ver las notas y el progreso de un estudiante en un solo lugar.",
             "tags": [
                 "Spring Boot",
                 "Java",
@@ -366,7 +366,7 @@
         },
         {
             "title": "Bulls & Cows",
-            "description": "El clásico juego de adivinar números, ahora con Material Design 3.",
+            "description": "el clásico juego de adivinar números, pero con material design 3.",
             "link": "https://github.com/dejesusbg/bulls-and-cows",
             "tags": [
                 "JavaScript",
@@ -390,8 +390,8 @@
         },
         {
             "title": "acme",
-            "description": "Sistema para elecciones escolares con autenticación segura y resultados en vivo.",
-            "link": "https://github.com/dejesusbg/acme-voting",
+            "description": "sistema de voto electrónico para un colegio, con autenticación segura y resultados en vivo, para que nadie haga trampa.",
+            "link": "https://github.com/dejesusbg/acme",
             "tags": [
                 "PHP",
                 "CSS",
@@ -402,7 +402,7 @@
         },
         {
             "title": "rdparser",
-            "description": "Parser para expresiones aritméticas usando notación posfija e infija.",
+            "description": "un parser de descenso recursivo para expresiones aritméticas en notación posfija e infija.",
             "link": "https://github.com/dejesusbg/rdparser",
             "tags": [
                 "Java"
@@ -411,7 +411,7 @@
         },
         {
             "title": "Newspaper Database",
-            "description": "La base de datos de El Tiempo, recreada desde cero en PostgreSQL.",
+            "description": "la base de datos de el tiempo, recreada en postgresql.",
             "link": "https://github.com/amezquitam/ElTiempoDB",
             "tags": [
                 "PostgreSQL",
@@ -421,7 +421,7 @@
         },
         {
             "title": "lawyer",
-            "description": "Una plataforma donde estudiantes de derecho comparten materiales de estudio y recursos legales.",
+            "description": "una plataforma de educación jurídica donde estudiantes de derecho comparten materiales de estudio y recursos legales.",
             "tags": [
                 "Flask",
                 "Python",
@@ -433,7 +433,7 @@
         },
         {
             "title": "dfautomaton",
-            "description": "Un AFD simple para expresiones numéricas y números romanos.",
+            "description": "un autómata finito determinista sencillo para expresiones numéricas y números romanos.",
             "link": "https://github.com/dejesusbg/dfautomaton",
             "tags": [
                 "Java"

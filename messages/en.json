@@ -174,7 +174,7 @@
     },
     {
       "title": "wade",
-      "description": "a proacttive menu-bar assistant that only speaks up when the model knows you're stuck, unlike clippy.",
+      "description": "a proactive menu-bar assistant that only speaks up when the model knows you're stuck, unlike clippy.",
       "stat": "In progress",
       "tags": [
         "Swift",
@@ -232,7 +232,7 @@
     },
     {
       "title": "shorts",
-      "description": "ai youtube shorts generator with images, voiceovers, and music\n\n.",
+      "description": "ai youtube shorts generator with images, voiceovers, and music.",
       "stat": "Under 3 min generation",
       "link": "https://github.com/dejesusbg/shorts",
       "tags": [
@@ -245,7 +245,7 @@
     },
     {
       "title": "portfolio (v1)",
-      "description": "displays a two column layout inspired by britanny chiang.",
+      "description": "displays a two column layout inspired by brittany chiang.",
       "link": "https://v1.dejesusbg.me",
       "tags": [
         "Next.js",
@@ -295,7 +295,7 @@
     },
     {
       "title": "ingnova",
-      "description": "their first-ever engineering corporate website and easy enough to update it themselves.",
+      "description": "their first-ever engineering corporate website, easy enough for them to update themselves.",
       "stat": "Top Google result",
       "link": "https://rdingnova.com.co/",
       "tags": [
@@ -324,7 +324,7 @@
     {
       "title": "wordflow",
       "description": "a script that plays an online word game for you, because losing is optional.",
-      "link": "https://github.com/dejesusbg/wordflow-bot",
+      "link": "https://github.com/dejesusbg/wordflow",
       "tags": [
         "JavaScript"
       ],
@@ -353,7 +353,7 @@
     },
     {
       "title": "educadata",
-      "description": "a tracking software where teachers and parents can see a student's grades and progress in one place.",
+      "description": "tracking software where teachers and parents can see a student's grades and progress in one place.",
       "tags": [
         "Spring Boot",
         "Java",
@@ -391,7 +391,7 @@
     {
       "title": "acme",
       "description": "electronic voting system for a school with secure authentication and live results, so nobody can cheat.",
-      "link": "https://github.com/dejesusbg/acme-voting",
+      "link": "https://github.com/dejesusbg/acme",
       "tags": [
         "PHP",
         "CSS",
