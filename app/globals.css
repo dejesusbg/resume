@@ -29,7 +29,6 @@
 	--color-secondary-950: #7c2360;
 
 	--font-sans: 'Inter', sans-serif;
-	--font-serif: 'Instrument Serif', serif;
 	--font-weight-normal: 350;
 	--font-weight-medium: 450;
 	--tracking-normal: 0.008em;
@@ -38,6 +37,7 @@
 }
 
 @theme inline {
+	--font-wordmark: var(--font-et-book), serif;
 	--color-misty: color-mix(in oklab,
 			var(--color-primary-500) 6.5%,
 			var(--color-secondary-500) 6.5%);
@@ -55,7 +55,7 @@
 @layer components {
 	[data-motion-stagger]>* {
 		animation: reveal-in 0.6s cubic-bezier(0.34, 1.35, 0.5, 1) both;
-		animation-delay: calc(var(--stagger-index, 0) * 60ms);
+		animation-delay: calc(var(--stagger-index, 5) * 60ms);
 	}
 
 	[data-motion-stagger]> :nth-child(1) {
@@ -81,20 +81,6 @@
 	#background-layer {
 		background: radial-gradient(600px at var(--cursor-x, 0px) var(--cursor-y, 0px), var(--color-misty), transparent 100%);
 		transition: opacity 150ms ease;
-	}
-
-	[data-project-card] {
-		transition: transform 350ms cubic-bezier(.22, 1, .36, 1), box-shadow 350ms ease;
-	}
-
-	[data-project-card]:hover,
-	[data-project-card]:focus-visible {
-		transform: translateY(-4px) rotate(-0.35deg);
-	}
-
-	[data-project-card]:nth-child(even):hover,
-	[data-project-card]:nth-child(even):focus-visible {
-		transform: translateY(-4px) rotate(0.35deg);
 	}
 }
 
@@ -127,17 +113,14 @@
 		@apply shadow-misty;
 	}
 
-	html {
-		@apply scroll-smooth;
-	}
-
 	body {
-		@apply relative gap-4 overflow-x-hidden font-sans font-normal leading-relaxed tracking-tight w-dvw bg-frost text-cloud selection:bg-blush selection:text-berry;
+		@apply relative overflow-x-hidden font-sans text-base/[26px] font-normal lowercase tracking-tight min-h-dvh bg-frost text-cloud selection:bg-blush selection:text-berry;
 		font-feature-settings: 'cv01', 'cv02', 'cv06', 'cv11';
 	}
 
-	main {
-		@apply flex flex-col items-center;
+	input,
+	textarea {
+		@apply normal-case;
 	}
 
 	a,

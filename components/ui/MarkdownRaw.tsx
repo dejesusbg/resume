@@ -1,24 +1,25 @@
-import Motion from '@/components/ui/Motion';
+import { Anchor } from '@/components/ui/Link';
 import Markdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 
-interface MarkdownProps {
-	children: string;
-	classNames?: any;
-}
-
-const MarkdownRaw = ({ children, classNames }: MarkdownProps) => {
+const MarkdownRaw = ({ children }: { children: string }) => {
 	return (
 		<Markdown
 			rehypePlugins={[rehypeRaw]}
 			components={{
-				p: ({ node, ...props }) => (
-					<Motion focus className={classNames?.p}>
-						<p {...props} />
-					</Motion>
-				),
-				a: ({ node, ...props }) => (
-					<a className={classNames?.a} target="_blank" rel="noopener noreferrer" {...props} />
+				p: ({ node, ...props }) => {
+					// An image on its own line becomes a figure, which can't live inside a paragraph
+					const [only, ...others] = node?.children ?? [];
+					const isImage = !others.length && only?.type === 'element' && only.tagName === 'img';
+					return isImage ? <>{props.children}</> : <p {...props} />;
+				},
+				a: ({ node, ...props }) => <Anchor {...props} className="font-medium" />,
+				h2: ({ node, ...props }) => <h2 {...props} className="font-semibold" />,
+				img: ({ node, src, alt, title }) => (
+					<figure className="flex flex-col gap-6">
+						<img src={src} alt={alt ?? ''} loading="lazy" className="w-full rounded-lg" />
+						{title && <figcaption className="text-sm/[22px]">{title}</figcaption>}
+					</figure>
 				),
 			}}>
 			{children}

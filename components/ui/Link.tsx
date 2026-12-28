@@ -1,7 +1,46 @@
 import clsx from 'clsx';
+import NextLink from 'next/link';
 import { LuArrowDown, LuArrowLeft, LuArrowRight, LuArrowUp, LuArrowUpRight, LuGithub, LuGlobe } from 'react-icons/lu';
 
 type IconType = 'repo' | 'globe' | 'out' | 'next' | 'down' | 'back' | 'up';
+
+const Icon = ({ type, size = 16 }: { type: IconType; size?: number }) => {
+	switch (type) {
+		case 'up': return <LuArrowUp className="inline-block ml-1 mb-[2px]" size={size} />;
+		case 'down': return <LuArrowDown className="inline-block ml-1 mb-[1px]" size={size} />;
+		case 'out': return <LuArrowUpRight className="inline-block ml-1 mb-[2px]" size={size} />;
+		case 'next': return <LuArrowRight className="inline-block ml-1 mb-[1px]" size={size} />;
+		case 'back': return <LuArrowLeft className="inline-block mr-1 mb-[1px]" size={size} />;
+		case 'repo': return <LuGithub className="inline-block ml-1" size={14} />;
+		case 'globe': return <LuGlobe className="inline-block mr-1.5" size={14} />;
+	}
+};
+
+// Text that can wrap, with an icon that never ends up alone on a line
+const IconText = ({ children, type }: { children: string; type: IconType }) => {
+	const lastWord = children.lastIndexOf(' ') + 1;
+
+	return (
+		<>
+			{children.slice(0, lastWord)}
+			<span className="whitespace-nowrap">{children.slice(lastWord)}<Icon type={type} /></span>
+		</>
+	);
+};
+
+const linkColors = 'cursor-pointer text-periw hocus:text-berry aria-[current]:text-berry';
+
+// Pages of this site open in place, everything else in a new tab
+const Anchor = ({ href = '', className, ...props }: React.ComponentProps<'a'>) => {
+	const sharedClassName = clsx(linkColors, className);
+
+	if (href.startsWith('/') && !href.endsWith('.pdf')) {
+		return <NextLink href={href} className={sharedClassName} {...props} />;
+	}
+
+	const newTab = !href.startsWith('#') && !href.startsWith('mailto:');
+	return <a href={href} className={sharedClassName} {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...props} />;
+};
 
 interface LinkProps {
 	href?: string;
@@ -9,50 +48,24 @@ interface LinkProps {
 	onClick?: () => void;
 	className?: string;
 	type?: IconType;
-	reverse?: boolean;
-	external?: boolean;
+	small?: boolean;
 }
 
-const Icon = ({ type }: { type: IconType }) => {
-	switch (type) {
-		case 'up': return <LuArrowUp className="inline-block ml-1 mb-[2px]" size={16} />;
-		case 'down': return <LuArrowDown className="inline-block ml-1 mb-[1px]" size={16} />;
-		case 'out': return <LuArrowUpRight className="inline-block ml-1 mb-[2px]" size={16} />;
-		case 'next': return <LuArrowRight className="inline-block ml-1 mb-[1px]" size={16} />;
-		case 'back': return <LuArrowLeft className="inline-block mr-1 mb-[1px]" size={16} />;
-		case 'repo': return <LuGithub className="inline-block ml-1.5" size={14} />;
-		case 'globe': return <LuGlobe className="inline-block mr-1.5" size={14} />;
-	}
-}
-
-const Link = ({ href, children, onClick, className, type = 'next', reverse = false, external }: LinkProps) => {
+const Link = ({ href, children, onClick, className, type = 'next', small }: LinkProps) => {
 	const sharedClassName = clsx(
-		'font-semibold text-center flex items-center w-fit whitespace-nowrap cursor-pointer text-periw hocus:text-berry hover:underline hover:underline-offset-4',
-		reverse ? "flex-row-reverse" : "flex-row",
+		'font-semibold flex items-center w-fit whitespace-nowrap',
+		small && 'text-sm/[22px]',
+		(type === 'back' || type === 'globe') && 'flex-row-reverse',
 		className
 	);
+	const icon = <Icon type={type} size={small ? 14 : 16} />;
 
 	if (onClick && !href) {
-		return (
-			<button className={sharedClassName} onClick={onClick} type="button">
-				{children}
-				<Icon type={type} />
-			</button>
-		);
+		return <button className={clsx('lowercase', linkColors, sharedClassName)} onClick={onClick} type="button">{children}{icon}</button>;
 	}
 
-	return (
-		<a
-			href={href}
-			className={sharedClassName}
-			{...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-		>
-			{children}
-			<Icon type={type} />
-		</a>
-
-	);
+	return <Anchor href={href} className={sharedClassName}>{children}{icon}</Anchor>;
 };
 
 export default Link;
-export { Icon }
+export { Anchor, IconText };
