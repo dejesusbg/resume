@@ -1,5 +1,19 @@
 [
   {
+    "slug": "new-link",
+    "date": null,
+    "link": "https://www.youtube.com/watch?v=DaezWmwSYcs",
+    "en": {
+      "title": "new link",
+      "line": ""
+    },
+    "es": {
+      "title": "trust begins with you",
+      "line": "it all starts with how you talk to yourself and keep your own promises."
+    },
+    "image": "/images/0eedd9d03803.webp"
+  },
+  {
     "slug": "a-robot-made-of-cardboard",
     "date": null,
     "en": {

@@ -36,7 +36,8 @@
     "home": "Home",
     "projects": "My projects",
     "contact": "Contact me",
-    "mosaic": "Mosaic"
+    "mosaic": "Mosaic",
+    "missing": "this page doesn't exist."
   },
   "home": {
     "title": "ricardo",
@@ -100,12 +101,6 @@
     "draft": "Draft",
     "back": "Back to mosaic",
     "next": "Next: {title}"
-  },
-  "badge": {
-    "alt": "Interactive 3D ID badge for Ricardo Barrios García, UX Research + Applied ML (@dejesusbg), based in Colombia. Front side shows photo and primary role details. Back side reads: Loosely sketched in Figma and coded in Visual Studio Code by yours truly. Built with Next.js and Tailwind CSS, deployed with Netlify. All text is set in the Inter and Instrument Serif typefaces.",
-    "texture": "/texture.webp",
-    "model": "/tag.glb",
-    "loading": "Loading badge"
   },
   "projects": [
     {

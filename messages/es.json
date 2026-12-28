@@ -36,7 +36,8 @@
         "home": "Inicio",
         "projects": "Mis proyectos",
         "contact": "Contacto",
-        "mosaic": "Mosaico"
+        "mosaic": "Mosaico",
+        "missing": "esta página no existe."
     },
     "home": {
         "title": "ricardo",
@@ -100,12 +101,6 @@
         "draft": "Borrador",
         "back": "Volver a mosaico",
         "next": "Siguiente: {title}"
-    },
-    "badge": {
-        "alt": "Carnet de identificación 3D interactivo de Ricardo Barrios García, UX Research + Applied ML (@dejesusbg), basado en Colombia. El frente muestra su foto de perfil y detalles de rol. El reverso dice: Inició como un prototipo en Figma y lo programé usando Visual Studio Code. Está construido con Next.js, Tailwind CSS y desplegado en Netlify. Todo usa las tipografías Inter e Instrument Serif.",
-        "texture": "/textura.webp",
-        "model": "/etiqueta.glb",
-        "loading": "Cargando credencial"
     },
     "projects": [
         {
