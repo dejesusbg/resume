@@ -37,7 +37,6 @@
 }
 
 @theme inline {
-	--font-wordmark: var(--font-et-book), serif;
 	--color-misty: color-mix(in oklab,
 			var(--color-primary-500) 6.5%,
 			var(--color-secondary-500) 6.5%);

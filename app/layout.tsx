@@ -10,7 +10,6 @@ import localFont from 'next/font/local';
 import './globals.css';
 
 const inter = localFont({ src: '../fonts/InterVariable.ttf' });
-const etBook = localFont({ src: '../fonts/ETBook-SemiBold.ttf', variable: '--font-et-book' });
 
 const siteUrl = 'https://dejesusbg.me';
 
@@ -68,7 +67,7 @@ export default async function RootLayout({
 
 	return (
 		<html lang={locale}>
-			<body className={`${inter.className} ${etBook.variable} antialiased`}>
+			<body className={`${inter.className} antialiased`}>
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
