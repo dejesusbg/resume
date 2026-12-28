@@ -1,19 +1,5 @@
 [
   {
-    "slug": "trust-begins-with-you",
-    "date": "12/26",
-    "link": "https://www.youtube.com/watch?v=DaezWmwSYcs",
-    "en": {
-      "title": "trust begins with you",
-      "line": "it all starts with how you talk to yourself and keep your own promises."
-    },
-    "es": {
-      "title": "trust begins with you",
-      "line": "todo empieza con la manera de hablarse a sí mismo y cumplir sus propias promesas."
-    },
-    "image": "/images/0eedd9d03803.webp"
-  },
-  {
     "slug": "transformer-circuits-thread",
     "date": "12/26",
     "link": "https://transformer-circuits.pub",
@@ -28,17 +14,32 @@
     "image": "/images/14b3ec477798.webp"
   },
   {
+    "slug": "trust-begins-with-you",
+    "date": "12/26",
+    "link": "https://www.youtube.com/watch?v=DaezWmwSYcs",
+    "en": {
+      "title": "trust begins with you",
+      "line": "it all starts with how you talk to yourself and keep your own promises."
+    },
+    "es": {
+      "title": "trust begins with you",
+      "line": "todo empieza con la manera de hablarse a sí mismo y cumplir sus propias promesas."
+    },
+    "image": "/images/0eedd9d03803.webp"
+  },
+  {
     "slug": "redesigning-a-system-for-30-programs",
     "date": null,
     "en": {
-      "title": "Redesigning a system for 30+ programs",
-      "line": "What it took to get a scheduling system to a usability score of 81.",
+      "title": "it might be bigger than us",
+      "line": "why i think \"your thoughts on ai\" lays out a scarier panorama",
       "body": "[Your story goes here.]"
     },
     "es": {
-      "title": "Rediseñar un sistema para 30+ programas",
-      "line": "Lo que tomó llevar un sistema de programación académica a un puntaje de usabilidad de 81.",
+      "title": "it might be bigger than us",
+      "line": "por qué creo que \"your thoughts on ai\" plantea un escenario alarmante",
       "body": "[Tu historia va aquí.]"
-    }
+    },
+    "image": "/images/b4c34a3052d9.webp"
   }
 ]
