@@ -116,12 +116,6 @@ export interface MessagesProps {
 		back: string;
 		next: string;
 	};
-	badge: {
-		alt: string;
-		texture: string;
-		model: string;
-		loading: string;
-	};
 	projects: ProjectProps[];
 	certifications: CertificationProps[];
 }
