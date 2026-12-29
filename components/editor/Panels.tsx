@@ -23,12 +23,10 @@ const cleanHref = (text: string) => fromHref(toHref(text));
 const toTags = (text: string) => text.split(',').map((tag) => tag.trim()).filter(Boolean);
 const count = (number: number, one: string, many = `${one}s`) => `${number} ${number === 1 ? one : many}`;
 
-const LINK_FIELD = 'link-field';
-
 const LinkField = () => {
 	const { link } = useEditor();
 	if (!link) return <Hint>select any words in the text to link them somewhere.</Hint>;
-	return <Field key={link.text} id={LINK_FIELD} label={`“${link.text}” links to`} exact value={fromHref(link.href)} normalize={cleanHref} placeholder="github.com/..." onChange={link.apply} />;
+	return <Field key={link.text} label={`“${link.text}” links to`} exact value={fromHref(link.href)} normalize={cleanHref} placeholder="github.com/..." onChange={link.apply} />;
 };
 
 export const TextPanel = ({ content, locale, path }: PanelProps & { path: string }) => {
@@ -139,7 +137,6 @@ export const EntryPanel = ({ content, locale, slug }: PanelProps & { slug: strin
 	const router = useRouter();
 	const pathname = usePathname();
 	const [hint, setHint] = useState<string | null>(null);
-	const [isLinking, setIsLinking] = useState(false);
 	const position = content.mosaic.findIndex((entry) => entry.slug === slug);
 	const entry: EntryProps | undefined = content.mosaic[position];
 	if (!entry) return null;
@@ -193,15 +190,9 @@ export const EntryPanel = ({ content, locale, slug }: PanelProps & { slug: strin
 							<Action icon="add" onClick={() => article?.add('quote')}>quote</Action>
 							<Action icon="add" onClick={() => article?.add('li')}>list</Action>
 							<ImagePicker icon="add" width={1600} onPick={(src) => article?.add('img', src)}>image</ImagePicker>
-							<Action icon="add" onClick={() => {
-								setIsLinking(true);
-								document.getElementById(LINK_FIELD)?.focus();
-							}}>
-								link
-							</Action>
 						</div>
 					</div>
-					{(link || isLinking) && <LinkField />}
+					<LinkField />
 					<Divider />
 				</>
 			) : isArticle && <Link href={`/mosaic/${slug}`}>open the article</Link>}
