@@ -11,7 +11,7 @@ export interface LinkTarget {
 }
 
 export interface ArticleTools {
-	add: (type: 'h2' | 'img', src?: string) => void;
+	add: (type: 'h2' | 'quote' | 'li' | 'img', src?: string) => void;
 }
 
 interface Store extends Partial<EditorState> {

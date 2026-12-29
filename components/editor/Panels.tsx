@@ -188,8 +188,10 @@ export const EntryPanel = ({ content, locale, slug }: PanelProps & { slug: strin
 					<p>click anywhere in the article and type. the title too, which is the same in both languages.</p>
 					<div className="flex flex-col gap-1.5">
 						<Label>add to the article</Label>
-						<div className="flex gap-5">
+						<div className="flex flex-wrap gap-x-5 gap-y-1.5">
 							<Action icon="add" onClick={() => article?.add('h2')}>subheading</Action>
+							<Action icon="add" onClick={() => article?.add('quote')}>quote</Action>
+							<Action icon="add" onClick={() => article?.add('li')}>list</Action>
 							<ImagePicker icon="add" width={1600} onPick={(src) => article?.add('img', src)}>image</ImagePicker>
 							<Action icon="add" onClick={() => {
 								setIsLinking(true);

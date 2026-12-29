@@ -38,28 +38,43 @@ export const fromHref = (href = '') => href.replace(/^(https:\/\/|mailto:)/, '')
 
 export interface Block {
 	id: number;
-	type: 'p' | 'h2' | 'img';
+	type: 'p' | 'h2' | 'img' | 'li' | 'quote';
 	text: string;
 	src?: string;
+	// Who said a quote
+	source?: string;
 }
 
 let lastId = 0;
 export const createBlock = (type: Block['type'], text = '', src?: string): Block => ({ id: ++lastId, type, text, src });
 
 export const toBlocks = (body = ''): Block[] => {
-	const blocks = body.split(/\n{2,}/).filter((text) => text.trim()).map((text) => {
+	const blocks = body.split(/\n{2,}/).filter((text) => text.trim()).flatMap((text) => {
 		const image = text.match(/^!\[.*?\]\((\S+?)(?: "(.*)")?\)$/);
 		if (image) return createBlock('img', (image[2] ?? '').replace(/\\"/g, '"'), image[1]);
+		if (text.startsWith('- ')) return text.split(/\n(?=- )/).map((item) => createBlock('li', item.slice(2)));
+		if (text.startsWith('>')) {
+			const [quote, source] = text.replace(/^> ?/gm, '').split(/\n{2,}/);
+			return { ...createBlock('quote', quote), source };
+		}
 		return text.startsWith('## ') ? createBlock('h2', text.slice(3)) : createBlock('p', text);
 	});
 	return blocks.length ? blocks : [createBlock('p')];
 };
 
+const toText = ({ type, text, src, source }: Block) => {
+	if (type === 'h2') return `## ${text}`;
+	if (type === 'li') return `- ${text}`;
+	if (type === 'quote') return `> ${text}${source ? `\n>\n> ${source}` : ''}`;
+	if (type === 'p') return text;
+	const caption = text.replace(/"/g, '\\"');
+	return `![${text.replace(/[[\]]/g, '')}](${src}${caption ? ` "${caption}"` : ''})`;
+};
+
 export const toBody = (blocks: Block[]) => blocks
 	.filter(({ type, text }) => type === 'img' || text)
-	.map(({ type, text, src }) => {
-		if (type !== 'img') return type === 'h2' ? `## ${text}` : text;
-		const caption = text.replace(/"/g, '\\"');
-		return `![${text.replace(/[[\]]/g, '')}](${src}${caption ? ` "${caption}"` : ''})`;
-	})
-	.join('\n\n');
+	// The items of a list go together, everything else has a line in between
+	.reduce((body, block, order, all) => {
+		const gap = !order ? '' : block.type === 'li' && all[order - 1].type === 'li' ? '\n' : '\n\n';
+		return body + gap + toText(block);
+	}, '');

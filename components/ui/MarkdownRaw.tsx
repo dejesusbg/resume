@@ -1,3 +1,4 @@
+import { listClassName, quoteClassName } from '@/components/ui/article';
 import { Anchor } from '@/components/ui/Link';
 import Markdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
@@ -15,6 +16,9 @@ const MarkdownRaw = ({ children }: { children: string }) => {
 				},
 				a: ({ node, ...props }) => <Anchor {...props} className="font-medium" />,
 				h2: ({ node, ...props }) => <h2 {...props} className="font-semibold" />,
+				ul: ({ node, ...props }) => <ul {...props} className={listClassName} />,
+				// The first paragraph is the quote. If there is another one, it says who said it.
+				blockquote: ({ node, ...props }) => <blockquote {...props} className={quoteClassName} />,
 				img: ({ node, src, alt, title }) => (
 					<figure className="flex flex-col gap-6">
 						<img src={src} alt={alt ?? ''} loading="lazy" className="w-full rounded-lg" />
