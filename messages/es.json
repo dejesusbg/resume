@@ -136,7 +136,7 @@
         {
             "title": "spotimind",
             "description": "Encuentra canciones similares teniendo en cuenta cómo el cerebro humano reaccionaría a ellas.",
-            "stat": "5x más variedad de artistas",
+            "stat": "80% más variedad de artistas",
             "link": "https://github.com/dejesusbg/spotimind",
             "imageSrc": "/images/music.webp",
             "tags": [

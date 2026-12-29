@@ -136,7 +136,7 @@
     {
       "title": "spotimind",
       "description": "Matches songs by how the human brain would react to them, instead of relying on audio features.",
-      "stat": "5x more artist variety",
+      "stat": "80% more artist variety",
       "link": "https://github.com/dejesusbg/spotimind",
       "imageSrc": "/images/music.webp",
       "tags": [
