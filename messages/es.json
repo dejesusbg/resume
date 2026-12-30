@@ -1,9 +1,9 @@
 {
     "meta": {
         "title": "ricardo barrios",
-        "description": "hola, soy ricardo de jesús barrios garcía (dejesusbg), ingeniero de sistemas de colombia con enfoque en investigación de experiencia de usuario y machine learning aplicado.",
-        "short": "ingeniero de sistemas enfocado en investigación de experiencia de usuario y machine learning aplicado, creando experiencias que ayudan a los demás.",
-        "jobTitle": "ingeniero de sistemas",
+        "description": "hola, soy ricardo de jesús barrios garcía (dejesusbg), product engineer de colombia. creo agentes de ia, con experiencia en investigación de usuarios.",
+        "short": "product engineer que crea agentes de ia, con experiencia en investigación de usuarios.",
+        "jobTitle": "product engineer",
         "alt": "ricardo, con la última o dibujada en píxeles. me encanta crear experiencias que ayuden a los demás.",
         "archiveTitle": "archivo de proyectos",
         "archiveDescription": "soy ricardo barrios y estos son todos mis proyectos: herramientas de ia, aplicaciones web, accesibilidad, algoritmos y software académico, con código fuente y demos.",
@@ -14,6 +14,8 @@
             "Ricardo Barrios García",
             "Ricardo de Jesús Barrios García",
             "dejesusbg",
+            "product engineer",
+            "agentes de ia",
             "ingeniero de sistemas",
             "UX research",
             "machine learning aplicado",
@@ -43,7 +45,8 @@
         "title": "ricardo",
         "paragraphs": [
             "me encanta crear experiencias que ayuden a los demás.",
-            "soy ricardo barrios garcía. aprendí a programar a los 15 simplemente para crear páginas web, desde ahí he descubierto que los sistemas detrás del [comportamiento de personas y máquinas](http://transformer-circuits.pub/) son tanto la parte más difícil como la más gratificante.",
+            "soy product engineer y creo agentes de ia. asimismo, tengo experiencia en investigación de usuarios.",
+            "me llamo ricardo barrios garcía. aprendí a programar a los 15 simplemente para crear páginas web, desde ahí he descubierto que los sistemas detrás del [comportamiento de personas y máquinas](http://transformer-circuits.pub/) son tanto la parte más difícil como la más gratificante.",
             "estudié ingeniería de sistemas en la [unimagdalena](https://www.unimagdalena.edu.co/).",
             "cuando apenas empezaba, me la pasé haciendo apps para [tomar notas](https://github.com/dejesusbg/notes) y hasta mi versión de los [sistemas de diseño](https://github.com/dejesusbg/md3) de google.",
             "todo fue creciendo durante la carrera, mientras hacía [tiendas con microservicios](https://github.com/dejesusbg/ecommerce) en java, [sistemas de votación](https://github.com/dejesusbg/acme) en php, [librerías de colores](https://github.com/dejesusbg/monet) en javascript, [modelos de visión por computadora](https://github.com/dejesusbg/mangifera) en python y, en typescript, [navegación guiada por voz](https://github.com/dejesusbg/truenavi) para personas con discapacidad visual.",
@@ -55,7 +58,7 @@
             "últimamente he estado construyendo [ditto](https://github.com/dejesusbg/ditto), una app para mac en la que mantienes una tecla, dices lo que sea y se hace.",
             "quizás el futuro de los computadores sea un [relay](https://lnkd.in/p/ekCEwyXd).",
             "entre mis prioridades, quiero seguir explorando la [cognición y la interpretabilidad mecanística](https://www.nottingham.ac.uk/study/postgraduate-taught/courses/computational-neuroscience-cognition-and-ai-msc.html).",
-            "estoy abierto a roles de user research y machine learning aplicado, aunque siempre puedes convencerme de cualquier side quest.",
+            "estoy abierto a roles donde pueda crear productos de ia, aunque siempre puedes convencerme de cualquier side quest.",
             "si has llegado hasta por acá, di algo ;)"
         ],
         "contact": "Contacto",
