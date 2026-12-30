@@ -2,7 +2,7 @@ import { Changes, getChanges } from '@/lib/editor/changes';
 import { applyOps, Content, FileName, Op } from '@/lib/editor/ops';
 import { execFile } from 'node:child_process';
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
@@ -15,8 +15,10 @@ const cache = path.join(root, 'node_modules/.cache/portfolio-editor');
 const files: Record<FileName, string> = { en: 'messages/en.json', es: 'messages/es.json', mosaic: 'content/mosaic.json' };
 const names = Object.keys(files) as FileName[];
 const images = 'public/images';
+const isPicture = (file: string) => /\.(webp|png|jpe?g|gif|svg|avif)$/i.test(file);
 
-const git = async (...args: string[]) => (await promisify(execFile)('git', args, { cwd: root, maxBuffer: 1 << 26 })).stdout;
+const run = async (command: string, ...args: string[]) => (await promisify(execFile)(command, args, { cwd: root, maxBuffer: 1 << 26 })).stdout;
+const git = (...args: string[]) => run('git', ...args);
 
 // scripts/edit.mjs writes this key. Without it, the editor answers nobody.
 export const isAllowed = async (key: string | null) => {
@@ -112,6 +114,24 @@ export const saveImage = async (data: Uint8Array) => {
 	return `/images/${name}`;
 };
 
+const isMentioned = (name: string, ...where: string[]) => git('grep', '-I', '-q', '-F', '-e', name, '-e', encodeURI(name), ...where).then(() => true, ({ code }) => {
+	// 1 means it looked and found nothing. Anything else means it couldn't look.
+	if (code !== 1) throw new Error("the project couldn't be searched for unused pictures");
+	return false;
+});
+
+// Pictures that were replaced, or only tried, go to the Mac's trash. One is used if any text or code here has its name,
+// or if the code on the site still does because the change to it isn't finished.
+const trashUnused = async () => {
+	const pictures = (await readdir(path.join(root, 'public'), { recursive: true })).filter(isPicture);
+	const used = await Promise.all(pictures.map(async (file) => {
+		const name = path.basename(file);
+		return await isMentioned(name, '--untracked') || await isMentioned(name, 'HEAD', '--', '.', ...Object.values(files).map((content) => `:!${content}`));
+	}));
+	const unused = pictures.filter((_, index) => !used[index]);
+	if (unused.length) await run('trash', ...unused.map((file) => path.join(root, 'public', file)));
+};
+
 export const publish = () => inOrder(async () => {
 	const content = await readCurrent();
 	const { blocked, changes } = await getState(content);
@@ -120,17 +140,30 @@ export const publish = () => inOrder(async () => {
 	await git('fetch', 'origin', LIVE_BRANCH);
 	if (await countCommits(`HEAD..${LIVE}`)) throw new Error('github has newer changes than this mac. bring those in first, then publish.');
 
-	// Only content. Anything else that is half done in the project stays out.
-	const status = await git('status', '--porcelain', '-z', '--no-renames', '--untracked-files=all', '--', ...Object.values(files), images);
-	// Pictures that were tried and then replaced are not used anywhere, so they stay on this mac
+	// Once this is live, no undo brings an old picture back
+	await trashUnused();
+
 	const text = JSON.stringify(content);
-	const changed = status.split('\0').filter(Boolean).map((line) => line.slice(3))
-		.filter((file) => !file.startsWith(images) || text.includes(file.replace('public', '')));
-	if (changed.length) {
-		const titles = [...new Set(changes.list.map(({ title }) => title.split(',')[0]))].join(', ') || 'drafts';
-		await git('add', '-A', '--', ...changed);
-		await git('commit', '-m', `content: update ${titles}`.slice(0, 72), '--', ...changed);
+	const isInContent = (src: string) => text.includes(src) || text.includes(encodeURI(src));
+
+	// Only content and its pictures. Anything else that is half done in the project stays out.
+	const status = await git('status', '--porcelain', '-z', '--no-renames', '--untracked-files=all', '--', ...Object.values(files), 'public');
+	const changed = status.split('\0').filter(Boolean).map((line) => ({ file: line.slice(3), isGone: line.slice(0, 2).includes('D') }))
+		.filter(({ file, isGone }) => !file.startsWith('public/') || (isPicture(file) && (isGone || isInContent(file.replace('public', '')))));
+	const before = (await git('rev-parse', 'HEAD')).trim();
+	try {
+		if (changed.length) {
+			const paths = changed.map(({ file }) => file);
+			const titles = [...new Set(changes.list.map(({ title }) => title.split(',')[0]))].join(', ') || 'drafts';
+			await git('add', '-A', '--', ...paths);
+			await git('commit', '-m', `content: update ${titles}`.slice(0, 72), '--', ...paths);
+		}
+		await git('push', 'origin', `HEAD:${LIVE_BRANCH}`);
+	} catch (error) {
+		// The site still has the old pictures, so undoing needs them
+		const gone = changed.filter(({ isGone }) => isGone).map(({ file }) => file);
+		if (gone.length) await git('restore', `--source=${before}`, '--', ...gone);
+		throw error;
 	}
-	await git('push', 'origin', `HEAD:${LIVE_BRANCH}`);
 	return getState(content);
 });
