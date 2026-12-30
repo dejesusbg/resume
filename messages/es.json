@@ -477,7 +477,7 @@
         {
             "title": "Introduction to Model Context Protocol",
             "description": "Construir servidores y clientes MCP en Python, dándole a Claude las herramientas, recursos y prompts que necesita para trabajar con otros servicios.",
-            "issuer": "Anthropic Academy",
+            "issuer": "Claude Academy",
             "link": "https://academy.claude.com/verify/4c4c2edccf350a549de45e6dbdf48827",
             "tags": [
                 "Claude Code",
@@ -491,7 +491,7 @@
         {
             "title": "Model Context Protocol: Advanced Topics",
             "description": "Más allá de lo básico de MCP con sampling, notificaciones de progreso, roots y transportes, para construir servidores listos para producción.",
-            "issuer": "Anthropic Academy",
+            "issuer": "Claude Academy",
             "link": "https://academy.claude.com/verify/7179f39c9ec5af54d07cf78153a0b21b",
             "tags": [
                 "Python SDK",
@@ -505,7 +505,7 @@
         {
             "title": "Claude Code in Action",
             "description": "Usar Claude Code como compañero de programación, extendiéndolo con comandos personalizados, hooks y servidores MCP, e integrándolo en flujos de GitHub.",
-            "issuer": "Anthropic Academy",
+            "issuer": "Claude Academy",
             "link": "https://academy.claude.com/verify/fec10a4e56f7c74fab7fedc06316c3ef",
             "tags": [
                 "Claude Code",
@@ -518,7 +518,7 @@
         {
             "title": "Building with the Claude API",
             "description": "Construir aplicaciones sobre la API de Claude, desde prompt engineering y evaluación hasta tool use, recuperación de información y flujos agénticos.",
-            "issuer": "Anthropic Academy",
+            "issuer": "Claude Academy",
             "link": "https://academy.claude.com/verify/433a83ed11c5f0b0ef4a11e1a77406de",
             "tags": [
                 "Claude API",
@@ -531,7 +531,7 @@
         {
             "title": "Claude Platform 101",
             "description": "Conocer la plataforma de Claude y cómo trabajar con ella en el día a día, desde escribir buenos prompts hasta organizar el trabajo en proyectos.",
-            "issuer": "Anthropic Academy",
+            "issuer": "Claude Academy",
             "link": "https://academy.claude.com/verify/d2ea08b9419f06883f665d58996c4dfe",
             "tags": [
                 "Claude",

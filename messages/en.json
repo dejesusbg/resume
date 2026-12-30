@@ -477,7 +477,7 @@
     {
       "title": "Introduction to Model Context Protocol",
       "description": "Build MCP servers and clients in Python, giving Claude the tools, resources and prompts it needs to work with other services.",
-      "issuer": "Anthropic Academy",
+      "issuer": "Claude Academy",
       "link": "https://academy.claude.com/verify/4c4c2edccf350a549de45e6dbdf48827",
       "tags": [
         "Claude Code",
@@ -491,7 +491,7 @@
     {
       "title": "Model Context Protocol: Advanced Topics",
       "description": "Go past the basics of MCP with sampling, progress notifications, roots and transports, to build servers ready for production.",
-      "issuer": "Anthropic Academy",
+      "issuer": "Claude Academy",
       "link": "https://academy.claude.com/verify/7179f39c9ec5af54d07cf78153a0b21b",
       "tags": [
         "Python SDK",
@@ -505,7 +505,7 @@
     {
       "title": "Claude Code in Action",
       "description": "Use Claude Code as a coding partner, extending it with custom commands, hooks and MCP servers, and wiring it into GitHub workflows.",
-      "issuer": "Anthropic Academy",
+      "issuer": "Claude Academy",
       "link": "https://academy.claude.com/verify/fec10a4e56f7c74fab7fedc06316c3ef",
       "tags": [
         "Claude Code",
@@ -518,7 +518,7 @@
     {
       "title": "Building with the Claude API",
       "description": "Build applications on the Claude API, from prompt engineering and evaluation to tool use, retrieval and agentic workflows.",
-      "issuer": "Anthropic Academy",
+      "issuer": "Claude Academy",
       "link": "https://academy.claude.com/verify/433a83ed11c5f0b0ef4a11e1a77406de",
       "tags": [
         "Claude API",
@@ -531,7 +531,7 @@
     {
       "title": "Claude Platform 101",
       "description": "Get to know the Claude platform and how to work with it day to day, from writing good prompts to organising work in projects.",
-      "issuer": "Anthropic Academy",
+      "issuer": "Claude Academy",
       "link": "https://academy.claude.com/verify/d2ea08b9419f06883f665d58996c4dfe",
       "tags": [
         "Claude",
