@@ -108,7 +108,7 @@
     "projects": [
         {
             "title": "Ditto",
-            "description": "mantén una tecla, di lo que sea y se hace, sin fallas. una alternativa a skydive y heyclicky.",
+            "description": "mantén una tecla, di lo que sea y se hace, sin problemas. una alternativa a skydive y heyclicky.",
             "stat": "código abierto",
             "link": "https://github.com/dejesusbg/ditto",
             "imageSrc": "/photos.webp",
