@@ -58,7 +58,7 @@ export default async function RootLayout({
 		email: 'mailto:dejesusbg5@gmail.com',
 		nationality: 'Colombian',
 		alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad del Magdalena' },
-		knowsAbout: ['UX research', 'Machine learning', 'Software engineering', 'Web development'],
+		knowsAbout: ['AI agents', 'UX research', 'Machine learning', 'Software engineering', 'Web development'],
 		sameAs: [
 			'https://www.linkedin.com/in/dejesusbg',
 			'https://github.com/dejesusbg',
