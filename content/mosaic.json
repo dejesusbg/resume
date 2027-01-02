@@ -1,5 +1,20 @@
 [
   {
+    "slug": "new-link",
+    "date": null,
+    "link": "https://lnkd.in/p/eyDHwJCN",
+    "en": {
+      "title": "critical thinking is the moat",
+      "line": "we're losing two fundamental skills.",
+      "category": "post"
+    },
+    "es": {
+      "title": "critical thinking is the moat",
+      "category": "publicación"
+    },
+    "image": "/images/9d943a858f05.webp"
+  },
+  {
     "slug": "it-might-be-bigger-than-us",
     "date": "12/29/26",
     "en": {
@@ -35,12 +50,12 @@
     "link": "https://www.youtube.com/watch?v=DaezWmwSYcs",
     "en": {
       "title": "trust begins with you",
-      "category": "youtube video",
+      "category": "video",
       "line": "it all starts with how you talk to yourself."
     },
     "es": {
       "title": "trust begins with you",
-      "category": "video de youtube"
+      "category": "video"
     },
     "image": "/images/0eedd9d03803.webp"
   }
