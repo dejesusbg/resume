@@ -51,7 +51,7 @@ export const EntryInfo = ({ entry, inList }: { entry: EntryProps; inList?: boole
 			<p>
 				{category && (
 					<>
-						<span className="whitespace-nowrap"><SiteIcon href={entry.link} />{category}</span>
+						<span className="whitespace-nowrap"><SiteIcon href={entry.link} showSelf={inList} />{category}</span>
 						{' · '}
 					</>
 				)}
