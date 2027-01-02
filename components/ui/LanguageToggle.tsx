@@ -1,6 +1,7 @@
 'use client';
-import Link from '@/components/ui/Link';
+import { linkColors } from '@/components/ui/Link';
 import useLocaleChange from '@/components/ui/useLocaleChange';
+import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 
 const LanguageToggle = () => {
@@ -9,9 +10,9 @@ const LanguageToggle = () => {
 	const newLocale = t('code');
 
 	return (
-		<div lang={newLocale}>
-			<Link type="globe" onClick={() => changeLocale(newLocale)}>{t('language')}</Link>
-		</div>
+		<button type="button" lang={newLocale} onClick={() => changeLocale(newLocale)} className={clsx(linkColors, 'font-semibold lowercase')}>
+			{t('language')}
+		</button>
 	);
 };
 

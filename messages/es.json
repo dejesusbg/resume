@@ -27,8 +27,6 @@
         "thumbnail": "/portada.png",
         "projectsTitle": "mis proyectos",
         "projectsDescription": "soy ricardo barrios y estos son mis proyectos principales: una app para mac que funciona con la voz, recomendaciones de canciones con neurociencia, el rediseño de un sistema universitario y navegación para personas con discapacidad visual.",
-        "contactTitle": "contacto",
-        "contactDescription": "soy ricardo barrios. escríbeme sobre un trabajo, una side quest o cualquier otra cosa.",
         "mosaicTitle": "mosaico",
         "mosaicDescription": "soy ricardo barrios. estas son cosas que escribí y cosas de otros a las que vale la pena volver."
     },
@@ -36,8 +34,7 @@
         "label": "Principal",
         "skip": "Saltar al contenido",
         "home": "Inicio",
-        "projects": "Mis proyectos",
-        "contact": "Contacto",
+        "projects": "Proyectos",
         "mosaic": "Mosaico",
         "missing": "esta página no existe."
     },
@@ -61,11 +58,11 @@
             "estoy abierto a roles donde pueda crear productos de ia, aunque siempre puedes convencerme de cualquier side quest.",
             "si has llegado hasta por acá, di algo ;)"
         ],
-        "contact": "Contacto",
-        "cta": "Currículum completo",
+        "contact": "Contáctame",
+        "cta": "Ver currículum",
         "resume": "/Curriculum_Ricardo_Barrios.pdf",
-        "credits": "Inició como un prototipo en [Figma](https://www.figma.com) y lo programé usando [Visual Studio Code](https://code.visualstudio.com). Está construido con [Next.js](https://nextjs.org) y [Tailwind CSS](https://tailwindcss.com), y desplegado en [Netlify](https://www.netlify.com). Todo usa la tipografía [Inter](https://rsms.me/inter/).",
-        "language": "English",
+        "credits": "diseñado en [figma](https://www.figma.com) y programado en [visual studio code](https://code.visualstudio.com). todo está en la tipografía [inter](https://rsms.me/inter/). su último [push](https://github.com/dejesusbg/resume) fue el {date}.",
+        "language": "View in English",
         "code": "en"
     },
     "projectsPage": {
@@ -76,26 +73,23 @@
     },
     "archive": {
         "heading": "Archivo de proyectos",
-        "source": "Código fuente",
-        "demo": "Demo en vivo",
+        "source": "Ver código fuente",
+        "demo": "Ver en vivo",
         "thesis": "Leer la tesis"
     },
     "certificationsPage": {
         "title": "certificaciones",
-        "verify": "Verificación"
+        "verify": "Verificar"
     },
-    "contactPage": {
-        "title": "contacto",
-        "body": "un trabajo, una side quest o cualquier otra cosa.",
-        "email": "Tu correo",
-        "emailPlaceholder": "tu@correo.com",
+    "contactForm": {
         "message": "Tu mensaje",
-        "messagePlaceholder": "oye, estaba pensando...",
+        "placeholder": "oye, estaba pensando...\np.d.: deja tus datos de contacto, así puedo responderte",
+        "noContact": "¿Cómo te respondo? Agrega tus datos de contacto, o envíalo tal como está.",
         "send": "Enviar",
+        "sendAnyway": "Enviar de todos modos",
         "sending": "Enviando...",
         "sent": "Listo, me llegó. Te respondo pronto.",
-        "failed": "No se pudo enviar. Tu mensaje sigue aquí, así que intenta de nuevo o [escríbeme un correo](mailto:dejesusbg5@gmail.com).",
-        "postscript": "p.d.: si los formularios no son lo tuyo, puedes buscarme en [linkedin](https://www.linkedin.com/in/dejesusbg)."
+        "failed": "No se pudo enviar. Tu mensaje sigue aquí, así que intenta de nuevo o [escríbeme un correo](mailto:dejesusbg5@gmail.com)."
     },
     "mosaicPage": {
         "title": "mosaico",

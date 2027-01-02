@@ -27,8 +27,6 @@
     "thumbnail": "/thumbnail.png",
     "projectsTitle": "my projects",
     "projectsDescription": "i'm ricardo barrios, and these are my main projects: a voice-driven mac app, song recommendations based on neuroscience, a university scheduling redesign and navigation for visually impaired people.",
-    "contactTitle": "contact me",
-    "contactDescription": "i'm ricardo barrios. write to me about a role, a side quest or anything else.",
     "mosaicTitle": "mosaic",
     "mosaicDescription": "i'm ricardo barrios. these are things i wrote, and things by others worth going back to."
   },
@@ -36,8 +34,7 @@
     "label": "Main",
     "skip": "Skip to content",
     "home": "Home",
-    "projects": "My projects",
-    "contact": "Contact me",
+    "projects": "Projects",
     "mosaic": "Mosaic",
     "missing": "this page doesn't exist."
   },
@@ -62,10 +59,10 @@
       "if you've read this far, say something ;)"
     ],
     "contact": "Contact me",
-    "cta": "Full résumé",
+    "cta": "View résumé",
     "resume": "/Resume_Ricardo_Barrios.pdf",
-    "credits": "Loosely sketched in [Figma](https://www.figma.com) and coded in [Visual Studio Code](https://code.visualstudio.com) by yours truly. Built with [Next.js](https://nextjs.org) and [Tailwind CSS](https://tailwindcss.com), deployed with [Netlify](https://www.netlify.com). All text is set in the [Inter](https://rsms.me/inter/) typeface.",
-    "language": "Español",
+    "credits": "designed in [figma](https://www.figma.com) and coded in [visual studio code](https://code.visualstudio.com) by yours truly. all text is set in the [inter](https://rsms.me/inter/) typeface. last [pushed](https://github.com/dejesusbg/resume) on {date}.",
+    "language": "Ver en español",
     "code": "es"
   },
   "projectsPage": {
@@ -76,26 +73,23 @@
   },
   "archive": {
     "heading": "Project archive",
-    "source": "Source code",
-    "demo": "Live demo",
+    "source": "View source code",
+    "demo": "See it live",
     "thesis": "Read the thesis"
   },
   "certificationsPage": {
     "title": "certifications",
-    "verify": "Verification"
+    "verify": "Verify it"
   },
-  "contactPage": {
-    "title": "contact",
-    "body": "a role, a side quest, or something else.",
-    "email": "Your email",
-    "emailPlaceholder": "you@email.com",
+  "contactForm": {
     "message": "Your message",
-    "messagePlaceholder": "so, i was thinking...",
+    "placeholder": "so i was thinking...\np.s: leave your contact info, so i can write back",
+    "noContact": "How can i write back? Add your contact info, or send it as it is.",
     "send": "Send it",
+    "sendAnyway": "Send anyway",
     "sending": "Sending...",
     "sent": "Got it. I'll write back soon.",
-    "failed": "That didn't go through. Your message is still here, so try again or [email me](mailto:dejesusbg5@gmail.com).",
-    "postscript": "p.s: if forms aren't your thing, you can find me on [linkedin](https://www.linkedin.com/in/dejesusbg)."
+    "failed": "That didn't go through. Your message is still here, so try again or [email me](mailto:dejesusbg5@gmail.com)."
   },
   "mosaicPage": {
     "title": "mosaic",

@@ -17,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	return [
 		{ ...getPage('/'), changeFrequency: 'monthly', priority: 1 },
 		{ ...getPage('/projects'), changeFrequency: 'monthly', priority: 0.9 },
-		{ ...getPage('/contact'), changeFrequency: 'yearly', priority: 0.5 },
 		{ ...getPage('/mosaic'), changeFrequency: 'monthly', priority: 0.7 },
 		...articles.map(({ slug }) => ({ ...getPage(`/mosaic/${slug}`), priority: 0.6 })),
 		{ ...getPage('/archive'), changeFrequency: 'monthly', priority: 0.7 },

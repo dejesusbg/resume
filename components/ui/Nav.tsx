@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 const tabs = [
 	{ key: 'home', href: '/', paths: [] },
 	{ key: 'projects', href: '/projects', paths: ['/archive'] },
-	{ key: 'contact', href: '/contact', paths: [] },
 	{ key: 'mosaic', href: '/mosaic', paths: ['/mosaic/'] },
 ];
 

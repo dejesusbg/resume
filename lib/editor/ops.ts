@@ -19,7 +19,7 @@ export interface Content {
 
 export const languages = ['en', 'es'] as const;
 
-const sections = ['home', 'projectsPage', 'contactPage', 'mosaicPage', 'projects', 'certifications'];
+const sections = ['home', 'projectsPage', 'mosaicPage', 'projects', 'certifications'];
 
 const walk = (root: any, path: Path) => path.reduce((node, key) => {
 	if (node === null || typeof node !== 'object' || !Object.hasOwn(node, key)) throw new Error(`Nothing at ${path.join('.')}`);

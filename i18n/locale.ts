@@ -50,8 +50,6 @@ export interface MetaProps {
 	archiveDescription: string;
 	certificationsTitle: string;
 	certificationsDescription: string;
-	contactTitle: string;
-	contactDescription: string;
 	mosaicTitle: string;
 	mosaicDescription: string;
 	keywords: string[];
@@ -65,7 +63,6 @@ export interface MessagesProps {
 		skip: string;
 		home: string;
 		projects: string;
-		contact: string;
 		mosaic: string;
 		missing: string;
 	};
@@ -95,18 +92,15 @@ export interface MessagesProps {
 		title: string;
 		verify: string;
 	};
-	contactPage: {
-		title: string;
-		body: string;
-		email: string;
-		emailPlaceholder: string;
+	contactForm: {
 		message: string;
-		messagePlaceholder: string;
+		placeholder: string;
+		noContact: string;
 		send: string;
+		sendAnyway: string;
 		sending: string;
 		sent: string;
 		failed: string;
-		postscript: string;
 	};
 	mosaicPage: {
 		title: string;

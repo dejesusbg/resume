@@ -1,3 +1,4 @@
+import ContactForm from '@/components/sections/ContactForm';
 import Footer from '@/components/sections/Footer';
 import Link from '@/components/ui/Link';
 import MarkdownRaw from '@/components/ui/MarkdownRaw';
@@ -13,15 +14,16 @@ export default function Home() {
 	return (
 		<>
 			<Wordmark label={`${tMeta('title')} — ${tMeta('jobTitle')}`}>{t('title')}</Wordmark>
+			<div className="flex flex-wrap gap-x-5">
+				<Link href="#contact" type="down">{t('contact')}</Link>
+				<Link href={t('resume')} type="out">{t('cta')}</Link>
+			</div>
 			{paragraphs.map((paragraph, index) => (paragraph || process.env.NODE_ENV === 'development') && (
 				<div key={index} className="min-h-[26px]" {...editable(`home.paragraphs.${index}`)}>
 					<MarkdownRaw>{paragraph}</MarkdownRaw>
 				</div>
 			))}
-			<div className="flex flex-wrap gap-x-5">
-				<Link href="/contact">{t('contact')}</Link>
-				<Link href={t('resume')} type="out">{t('cta')}</Link>
-			</div>
+			<ContactForm />
 			<Footer />
 		</>
 	);

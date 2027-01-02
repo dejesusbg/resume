@@ -46,7 +46,7 @@ export const Featured = () => {
 					<ProjectCard key={project.index} {...project} />
 				))}
 			</ul>
-			<Link href="/archive" type="down">{t('open')}</Link>
+			<Link href="/archive" type="down" className="mt-3">{t('open')}</Link>
 		</>
 	);
 };

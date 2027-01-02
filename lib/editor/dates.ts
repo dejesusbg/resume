@@ -7,7 +7,6 @@ const getPages = ({ en, mosaic }: Content): Record<string, unknown> => {
 		'/': en.home,
 		'/projects': [en.projectsPage, en.projects.filter(({ featured }) => featured)],
 		'/archive': [en.projectsPage, en.projects],
-		'/contact': en.contactPage,
 		'/mosaic': [en.mosaicPage, published.map(({ date, link, image, en: { title, line } }) => [date, link, image, title, line])],
 		'/certifications': en.certifications,
 		...Object.fromEntries(published.filter(({ link }) => !link).map(({ slug, date, image, en: text }) => [`/mosaic/${slug}`, [date, image, text]])),

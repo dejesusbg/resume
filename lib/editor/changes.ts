@@ -20,11 +20,7 @@ const STILL = "it's still on the site.";
 
 const names: Record<string, string> = {
 	'home.credits': 'home, credits',
-	'home.contact': 'home, contact link',
-	'home.cta': 'home, résumé link',
 	'projectsPage.body': 'my projects, intro',
-	'contactPage.body': 'contact, intro',
-	'contactPage.postscript': 'contact, p.s.',
 	'mosaicPage.body': 'mosaic, intro',
 	stat: 'highlight',
 	imageSrc: 'icon',
@@ -100,7 +96,7 @@ export const getChanges = (live: Content, current: Content): Changes => {
 	};
 
 	// Single texts
-	for (const section of ['home', 'projectsPage', 'contactPage', 'mosaicPage'] as const) {
+	for (const section of ['home', 'projectsPage', 'mosaicPage'] as const) {
 		for (const key of Object.keys(current.en[section])) {
 			if (key === 'paragraphs') continue;
 			const read = (content: Content, language: 'en' | 'es') => (content[language][section] as Record<string, unknown>)[key];
