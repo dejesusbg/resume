@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import NextLink from 'next/link';
 import { LuArrowDown, LuArrowLeft, LuArrowRight, LuArrowUp, LuArrowUpRight, LuGithub } from 'react-icons/lu';
+import GlideAnchor from '@/components/ui/GlideAnchor';
 
 type IconType = 'repo' | 'out' | 'next' | 'down' | 'back' | 'up';
 
@@ -60,6 +61,7 @@ const Link = ({ href, children, className, type = 'next', small }: LinkProps) =>
 	);
 	const icon = <Icon type={type} size={small ? 14 : 16} />;
 
+	if (href?.startsWith('#')) return <GlideAnchor href={href} className={clsx(linkColors, sharedClassName)}>{children}{icon}</GlideAnchor>;
 	return <Anchor href={href} className={sharedClassName}>{children}{icon}</Anchor>;
 };
 
