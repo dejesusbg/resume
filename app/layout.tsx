@@ -2,7 +2,6 @@ import { EditButton, Editor } from '@/components/editor';
 import Background from '@/components/ui/Background';
 import JsonLd from '@/components/ui/JsonLd';
 import { Anchor } from '@/components/ui/Link';
-import LanguageToggle from '@/components/ui/LanguageToggle';
 import Nav from '@/components/ui/Nav';
 import { getPageMetadata } from '@/lib/metadata';
 import type { Metadata, Viewport } from 'next';
@@ -80,10 +79,7 @@ export default async function RootLayout({
 					</Anchor>
 					<div className="flex flex-col gap-6 p-6 max-w-[548px] sm:max-w-[600px] sm:p-[50px]">
 						<Nav />
-						<div className="absolute top-6 right-6 sm:top-[50px] sm:right-[50px] flex items-center gap-5">
-							<LanguageToggle />
-							<EditButton />
-						</div>
+						<EditButton />
 						<main id="content" tabIndex={-1} data-motion-stagger className="flex flex-col gap-6 focus-visible:ring-0">
 							{children}
 						</main>

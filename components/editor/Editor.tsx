@@ -10,7 +10,7 @@ import { useEffect } from 'react';
 export const EditButton = () => {
 	const { canEdit, on } = useEditor();
 	if (!canEdit || on) return null;
-	return <Action onClick={() => setOn(true)}>edit</Action>;
+	return <Action className="absolute top-6 right-6 sm:top-[50px] sm:right-[50px]" onClick={() => setOn(true)}>edit</Action>;
 };
 
 const Editor = () => {
