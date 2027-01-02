@@ -1,5 +1,6 @@
 import { Editor } from '@/components/editor';
 import Background from '@/components/ui/Background';
+import JsonLd from '@/components/ui/JsonLd';
 import { Anchor } from '@/components/ui/Link';
 import Nav from '@/components/ui/Nav';
 import { getPageMetadata } from '@/lib/metadata';
@@ -41,9 +42,11 @@ export default async function RootLayout({
 	const locale = await getLocale();
 	const t = await getTranslations('meta');
 	const tNav = await getTranslations('nav');
-	const jsonLd = {
+	const person = {
 		'@context': 'https://schema.org',
 		'@type': 'Person',
+		// The articles name their author with this
+		'@id': `${siteUrl}/#person`,
 		name: 'Ricardo de Jesús Barrios García',
 		givenName: 'Ricardo de Jesús',
 		familyName: 'Barrios García',
@@ -68,10 +71,7 @@ export default async function RootLayout({
 	return (
 		<html lang={locale}>
 			<body className={`${inter.className} antialiased`}>
-				<script
-					type="application/ld+json"
-					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-				/>
+				<JsonLd data={person} />
 				<NextIntlClientProvider>
 					<Background />
 					<Anchor href="#content" className="absolute z-40 font-semibold select-none transition -translate-y-16 left-6 top-2 focus:translate-y-0">
