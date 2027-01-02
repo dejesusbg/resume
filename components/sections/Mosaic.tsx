@@ -39,7 +39,7 @@ const EntryDate = ({ date }: { date: string | null }) => {
 	return date ? <time dateTime={toDateTime(date)} className="whitespace-nowrap">{toDay(date, locale)}</time> : t('draft');
 };
 
-// What it is and when, like "youtube video · dec 28, 2026". On phones, the list only shows the date under the thumbnail.
+// What it is and when, like "youtube video · dec 28, 2026".
 // On its own page, an article also says it's in English to whoever is reading the site in Spanish.
 export const EntryInfo = ({ entry, inList }: { entry: EntryProps; inList?: boolean }) => {
 	const t = useTranslations('mosaicPage');
@@ -47,7 +47,7 @@ export const EntryInfo = ({ entry, inList }: { entry: EntryProps; inList?: boole
 	const { category } = getEntryText(entry, locale);
 
 	return (
-		<div lang={locale} className={clsx('text-sm/[22px] text-cloud/80', inList && 'max-sm:hidden')}>
+		<div lang={locale} className="text-sm/[22px] text-cloud/80">
 			<p>
 				{category && (
 					<>
@@ -69,17 +69,16 @@ const Entry = ({ entry, index }: { entry: EntryProps; index: number }) => {
 	return (
 		<li className="py-6 first:pt-0 last:pb-0">
 			<div className="relative flex gap-4 group" {...editable(`mosaic.${entry.slug}`)}>
-				<div className="flex flex-col items-center w-28 sm:w-36 sm:self-center gap-1.5 shrink-0 text-xs/5 font-medium text-cloud/80">
+				<div className="flex w-28 shrink-0 self-center flex-col items-center gap-1.5 text-xs/5 font-medium text-cloud/80 sm:w-36">
 					<Cover image={entry.image} index={index} className="w-full" iconClassName="size-7" />
-					<span lang={locale} className="sm:hidden"><EntryDate date={entry.date} /></span>
 				</div>
-				<div className="flex flex-col min-w-0 gap-1.5">
+				<div className="flex min-w-0 flex-1 flex-col gap-1.5">
 					<h2 className="font-semibold">
 						<Anchor href={entry.link ?? `/mosaic/${entry.slug}`} className="group-hover:text-berry after:absolute after:inset-0">
 							<IconText type={entry.link ? 'out' : 'next'}>{title}</IconText>
 						</Anchor>
 					</h2>
-					<p lang="en">{line}</p>
+					<p lang="en" className="max-sm:hidden">{line}</p>
 					<EntryInfo entry={entry} inList />
 				</div>
 			</div>
