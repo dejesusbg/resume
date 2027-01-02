@@ -1,4 +1,5 @@
 import { Changes, getChanges } from '@/lib/editor/changes';
+import { getDates } from '@/lib/editor/dates';
 import { applyOps, Content, FileName, Op } from '@/lib/editor/ops';
 import { execFile } from 'node:child_process';
 import { createHash, timingSafeEqual } from 'node:crypto';
@@ -15,6 +16,8 @@ const cache = path.join(root, 'node_modules/.cache/portfolio-editor');
 const files: Record<FileName, string> = { en: 'messages/en.json', es: 'messages/es.json', mosaic: 'content/mosaic.json' };
 const names = Object.keys(files) as FileName[];
 const images = 'public/images';
+// When each page last changed, for the sitemap
+const datesFile = 'content/updated.json';
 const isPicture = (file: string) => /\.(webp|png|jpe?g|gif|svg|avif)$/i.test(file);
 
 const run = async (command: string, ...args: string[]) => (await promisify(execFile)(command, args, { cwd: root, maxBuffer: 1 << 26 })).stdout;
@@ -140,6 +143,11 @@ export const publish = () => inOrder(async () => {
 	await git('fetch', 'origin', LIVE_BRANCH);
 	if (await countCommits(`HEAD..${LIVE}`)) throw new Error('github has newer changes than this mac. bring those in first, then publish.');
 
+	const dates = JSON.parse(await readFile(path.join(root, datesFile), 'utf8'));
+	// "en-CA" writes dates like "2026-12-30"
+	const nextDates = getDates(dates, await readLive(content), content, new Date().toLocaleDateString('en-CA'));
+	if (JSON.stringify(nextDates) !== JSON.stringify(dates)) await replaceFile(datesFile, `${JSON.stringify(nextDates, null, 2)}\n`);
+
 	// Once this is live, no undo brings an old picture back
 	await trashUnused();
 
@@ -147,7 +155,7 @@ export const publish = () => inOrder(async () => {
 	const isInContent = (src: string) => text.includes(src) || text.includes(encodeURI(src));
 
 	// Only content and its pictures. Anything else that is half done in the project stays out.
-	const status = await git('status', '--porcelain', '-z', '--no-renames', '--untracked-files=all', '--', ...Object.values(files), 'public');
+	const status = await git('status', '--porcelain', '-z', '--no-renames', '--untracked-files=all', '--', ...Object.values(files), datesFile, 'public');
 	const changed = status.split('\0').filter(Boolean).map((line) => ({ file: line.slice(3), isGone: line.slice(0, 2).includes('D') }))
 		.filter(({ file, isGone }) => !file.startsWith('public/') || (isPicture(file) && (isGone || isInContent(file.replace('public', '')))));
 	const before = (await git('rev-parse', 'HEAD')).trim();
