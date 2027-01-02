@@ -6,8 +6,10 @@
     "jobTitle": "product engineer",
     "alt": "ricardo, with the last o drawn in pixels. i love to build experiences that help others.",
     "archiveTitle": "project archive",
+    "archiveTabTitle": "ricardo's project archive",
     "archiveDescription": "i'm ricardo barrios, and these are all my projects: ai tools, web apps, accessibility, algorithms and academic software, with source code and live demos.",
     "certificationsTitle": "certifications",
+    "certificationsTabTitle": "ricardo's certifications",
     "certificationsDescription": "i'm ricardo barrios, and these are my certifications in ai engineering, claude and model context protocol, each with a link to verify it.",
     "keywords": [
       "Ricardo Barrios",
@@ -26,8 +28,10 @@
     ],
     "thumbnail": "/thumbnail.png",
     "projectsTitle": "my projects",
+    "projectsTabTitle": "ricardo's projects",
     "projectsDescription": "i'm ricardo barrios, and these are my main projects: a voice-driven mac app, song recommendations based on neuroscience, a university scheduling redesign and navigation for visually impaired people.",
     "mosaicTitle": "mosaic",
+    "mosaicTabTitle": "ricardo's mosaic",
     "mosaicDescription": "i'm ricardo barrios. these are things i wrote, and things by others worth going back to."
   },
   "nav": {

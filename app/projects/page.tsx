@@ -10,7 +10,10 @@ import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('meta');
-	return getPageMetadata({ path: '/projects', title: t('projectsTitle'), description: t('projectsDescription') });
+	return {
+		...(await getPageMetadata({ path: '/projects', title: t('projectsTitle'), description: t('projectsDescription') })),
+		title: t('projectsTabTitle'),
+	};
 }
 
 export default function ProjectsPage() {

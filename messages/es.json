@@ -6,8 +6,10 @@
         "jobTitle": "product engineer",
         "alt": "ricardo, con la última o dibujada en píxeles. me encanta crear experiencias que ayuden a los demás.",
         "archiveTitle": "archivo de proyectos",
+        "archiveTabTitle": "archivo de proyectos de ricardo",
         "archiveDescription": "soy ricardo barrios y estos son todos mis proyectos: herramientas de ia, aplicaciones web, accesibilidad, algoritmos y software académico, con código fuente y demos.",
         "certificationsTitle": "certificaciones",
+        "certificationsTabTitle": "certificaciones de ricardo",
         "certificationsDescription": "soy ricardo barrios y estas son mis certificaciones en ingeniería de ia, claude y model context protocol, cada una con su enlace de verificación.",
         "keywords": [
             "Ricardo Barrios",
@@ -26,8 +28,10 @@
         ],
         "thumbnail": "/portada.png",
         "projectsTitle": "mis proyectos",
+        "projectsTabTitle": "proyectos de ricardo",
         "projectsDescription": "soy ricardo barrios y estos son mis proyectos principales: una app para mac que funciona con la voz, recomendaciones de canciones con neurociencia, el rediseño de un sistema universitario y navegación para personas con discapacidad visual.",
         "mosaicTitle": "mosaico",
+        "mosaicTabTitle": "mosaico de ricardo",
         "mosaicDescription": "soy ricardo barrios. estas son cosas que escribí y cosas de otros a las que vale la pena volver."
     },
     "nav": {

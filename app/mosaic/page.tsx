@@ -11,7 +11,10 @@ import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations('meta');
-	return getPageMetadata({ path: '/mosaic', title: t('mosaicTitle'), description: t('mosaicDescription') });
+	return {
+		...(await getPageMetadata({ path: '/mosaic', title: t('mosaicTitle'), description: t('mosaicDescription') })),
+		title: t('mosaicTabTitle'),
+	};
 }
 
 export default function MosaicPage() {

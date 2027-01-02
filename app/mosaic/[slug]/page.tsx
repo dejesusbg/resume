@@ -35,6 +35,7 @@ export async function generateMetadata(props: ArticlePageProps): Promise<Metadat
 	return {
 		// The site shows its text in lowercase through CSS, which shared links and results don't have
 		...(await getPageMetadata({ path: `/mosaic/${slug}`, title: title.toLowerCase(), description, image, type: 'article' })),
+		title: title.toLowerCase(),
 		...(date ? {} : { robots: { index: false } }),
 	};
 }
