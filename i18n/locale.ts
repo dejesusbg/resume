@@ -23,7 +23,10 @@ export interface CertificationProps {
 
 export interface EntryTextProps {
 	title: string;
+	// What it is, like "essay" or "youtube video"
+	category?: string;
 	line: string;
+	// The article
 	body?: string;
 }
 
@@ -35,7 +38,8 @@ export interface EntryProps {
 	link?: string;
 	image?: string;
 	en: EntryTextProps;
-	es: EntryTextProps;
+	// The line and the article are only in English, whatever the language of the site
+	es: Omit<EntryTextProps, 'line' | 'body'>;
 }
 
 export interface MetaProps {
@@ -65,6 +69,9 @@ export interface MessagesProps {
 		projects: string;
 		mosaic: string;
 		missing: string;
+		// The switch to the other language, in that language. Its name goes last.
+		language: string;
+		code: string;
 	};
 	home: {
 		title: string;
@@ -73,8 +80,6 @@ export interface MessagesProps {
 		cta: string;
 		resume: string;
 		credits: string;
-		language: string;
-		code: string;
 	};
 	projectsPage: {
 		title: string;
@@ -108,6 +113,7 @@ export interface MessagesProps {
 		empty: string;
 		draft: string;
 		back: string;
+		english: string;
 		next: string;
 	};
 	projects: ProjectProps[];

@@ -1,16 +1,17 @@
 // The site keeps text as Markdown. The editor only shows words and links, so these go back and forth.
+// [words](address "icon") is a link that shows the icon of its site.
 // Words are saved in lowercase, as the site shows them. Addresses keep their capitals.
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`);
 const escapeMarkdown = (text: string) => text.replace(/[\\`*_[\]<]/g, '\\$&');
 const unescapeMarkdown = (text: string) => text.replace(/\\([\\`*_[\]<#>+\-.])/g, '$1');
 
 export const toHtml = (markdown: string) => {
-	const links = /\[((?:\\.|[^\]\\])+)\]\(([^)\s]+)\)/g;
+	const links = /\[((?:\\.|[^\]\\])+)\]\(([^)\s]+)( "icon")?\)/g;
 	let html = '';
 	let end = 0;
 	for (const match of markdown.matchAll(links)) {
 		html += escapeHtml(unescapeMarkdown(markdown.slice(end, match.index)));
-		html += `<a data-href="${escapeHtml(match[2])}">${escapeHtml(unescapeMarkdown(match[1]))}</a>`;
+		html += `<a data-href="${escapeHtml(match[2])}"${match[3] ? ' data-icon' : ''}>${escapeHtml(unescapeMarkdown(match[1]))}</a>`;
 		end = match.index + match[0].length;
 	}
 	return html + escapeHtml(unescapeMarkdown(markdown.slice(end)));
@@ -20,8 +21,8 @@ const read = (node: Node): string => {
 	if (node.nodeType === Node.TEXT_NODE) return escapeMarkdown((node.textContent ?? '').replace(/[\u00a0\n]/g, ' ').toLowerCase());
 	if (node.nodeName === 'BR') return ' ';
 	const inside = [...node.childNodes].map(read).join('');
-	const href = node instanceof HTMLElement && node.nodeName === 'A' ? node.dataset.href : '';
-	return href && inside.trim() ? `[${inside}](${href})` : inside;
+	const { href, icon } = node instanceof HTMLElement && node.nodeName === 'A' ? node.dataset : {};
+	return href && inside.trim() ? `[${inside}](${href}${icon === undefined ? '' : ' "icon"'})` : inside;
 };
 
 // A "#", ">" or "1." only means something in Markdown at the start of a line

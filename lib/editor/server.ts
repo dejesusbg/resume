@@ -1,9 +1,10 @@
 import { Changes, getChanges } from '@/lib/editor/changes';
 import { getDates } from '@/lib/editor/dates';
 import { applyOps, Content, FileName, Op } from '@/lib/editor/ops';
+import { getSite } from '@/lib/sites';
 import { execFile } from 'node:child_process';
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { access, mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
@@ -18,6 +19,8 @@ const names = Object.keys(files) as FileName[];
 const images = 'public/images';
 // When each page last changed, for the sitemap
 const datesFile = 'content/updated.json';
+// The icon of each site that shows one
+const iconsFile = 'content/icons.json';
 const isPicture = (file: string) => /\.(webp|png|jpe?g|gif|svg|avif)$/i.test(file);
 
 const run = async (command: string, ...args: string[]) => (await promisify(execFile)(command, args, { cwd: root, maxBuffer: 1 << 26 })).stdout;
@@ -46,6 +49,14 @@ const replaceFile = async (file: string, data: string | Uint8Array) => {
 	await rename(temporary, path.join(root, file));
 };
 
+// The browser already resized the pictures and turned them into one of these. Icons are always PNG.
+const signatures = { webp: 'RIFF', png: '\x89PNG' };
+
+const getExtension = (data: Uint8Array) => {
+	const start = Buffer.from(data.subarray(0, 4)).toString('latin1');
+	return Object.entries(signatures).find(([, signature]) => signature === start)?.[0];
+};
+
 // What visitors see now. Until this version of the site is live there is nothing
 // to compare with, so changes count from the first time the editor was opened.
 const readLive = async (current: Content): Promise<Content> => {
@@ -60,8 +71,11 @@ const readLive = async (current: Content): Promise<Content> => {
 	return current;
 };
 
+const readIcons = async (): Promise<Record<string, string>> => JSON.parse(await readFile(path.join(root, iconsFile), 'utf8'));
+
 export interface EditorState {
 	content: Content;
+	icons: Record<string, string>;
 	changes: Changes;
 	// Why publishing isn't possible, if it isn't
 	blocked: string | null;
@@ -72,10 +86,11 @@ export interface EditorState {
 const countCommits = async (range: string) => Number(await git('rev-list', '--count', range).catch(() => 0));
 
 const getState = async (content: Content): Promise<EditorState> => {
-	const [live, branch, waiting] = await Promise.all([readLive(content), git('branch', '--show-current'), countCommits(`${LIVE}..HEAD`)]);
+	const [live, icons, branch, waiting] = await Promise.all([readLive(content), readIcons(), git('branch', '--show-current'), countCommits(`${LIVE}..HEAD`)]);
 	const isLiveBranch = branch.trim() === LIVE_BRANCH;
 	return {
 		content,
+		icons,
 		changes: getChanges(live, content),
 		blocked: isLiveBranch ? null : `publishing works once the new site is on ${LIVE_BRANCH}. until then, everything stays saved on your mac.`,
 		waiting: isLiveBranch ? waiting : 0,
@@ -90,6 +105,39 @@ const inOrder = <T>(task: () => Promise<T>): Promise<T> => {
 	return result;
 };
 
+// Every link in mosaic shows the icon of its site, and so do the links in a text that have it on
+const getSites = (content: Content) => {
+	const inTexts = [...JSON.stringify(content).matchAll(/\]\(([^)\s]+) \\"icon\\"\)/g)].map(([, href]) => href);
+	const sites = [...content.mosaic.map(({ link }) => link), ...inTexts].map(getSite).filter((site): site is string => !!site);
+	return [...new Set(sites)].sort();
+};
+
+const withoutIcon = new Set<string>();
+
+// Asks Google for the icon once, and keeps it in the project
+const findIcon = async (site: string) => {
+	const src = `/icons/${site}.png`;
+	if (await access(path.join(root, 'public', src)).then(() => true, () => false)) return src;
+	if (withoutIcon.has(site)) return null;
+	try {
+		const response = await fetch(`https://www.google.com/s2/favicons?domain=${site}&sz=64`, { signal: AbortSignal.timeout(4000) });
+		if (response.status === 404) withoutIcon.add(site);
+		const data = new Uint8Array(await response.arrayBuffer());
+		if (!response.ok || getExtension(data) !== 'png') return null;
+		await replaceFile(`public${src}`, data);
+		return src;
+	} catch {
+		// No internet, or too slow. The next save tries again.
+		return null;
+	}
+};
+
+const updateIcons = async (content: Content) => {
+	const found = await Promise.all(getSites(content).map(async (site) => [site, await findIcon(site)] as const));
+	const next = Object.fromEntries(found.filter(([, src]) => src));
+	if (JSON.stringify(next) !== JSON.stringify(await readIcons())) await replaceFile(iconsFile, `${JSON.stringify(next, null, 2)}\n`);
+};
+
 export const load = () => inOrder(async () => getState(await readCurrent()));
 
 export const save = (ops: Op[]) => inOrder(async () => {
@@ -102,15 +150,12 @@ export const save = (ops: Op[]) => inOrder(async () => {
 		const indent = text.match(/^ +/m)?.[0].length ?? 2;
 		await replaceFile(files[name], JSON.stringify(next[name], null, indent) + (text.endsWith('\n') ? '\n' : ''));
 	}
+	await updateIcons(next);
 	return getState(next);
 });
 
-// The browser already resized the picture and turned it into one of these
-const signatures = { webp: 'RIFF', png: '\x89PNG' };
-
 export const saveImage = async (data: Uint8Array) => {
-	const start = Buffer.from(data.subarray(0, 4)).toString('latin1');
-	const extension = Object.entries(signatures).find(([, signature]) => signature === start)?.[0];
+	const extension = getExtension(data);
 	if (!extension) throw new Error("that file isn't an image");
 	const name = `${createHash('sha256').update(data).digest('hex').slice(0, 12)}.${extension}`;
 	await inOrder(() => replaceFile(`${images}/${name}`, data));
@@ -129,7 +174,7 @@ const trashUnused = async () => {
 	const pictures = (await readdir(path.join(root, 'public'), { recursive: true })).filter(isPicture);
 	const used = await Promise.all(pictures.map(async (file) => {
 		const name = path.basename(file);
-		return await isMentioned(name, '--untracked') || await isMentioned(name, 'HEAD', '--', '.', ...Object.values(files).map((content) => `:!${content}`));
+		return await isMentioned(name, '--untracked') || await isMentioned(name, 'HEAD', '--', '.', ...[...Object.values(files), iconsFile].map((content) => `:!${content}`));
 	}));
 	const unused = pictures.filter((_, index) => !used[index]);
 	if (unused.length) await run('trash', ...unused.map((file) => path.join(root, 'public', file)));
@@ -148,14 +193,16 @@ export const publish = () => inOrder(async () => {
 	const nextDates = getDates(dates, await readLive(content), content, new Date().toLocaleDateString('en-CA'));
 	if (JSON.stringify(nextDates) !== JSON.stringify(dates)) await replaceFile(datesFile, `${JSON.stringify(nextDates, null, 2)}\n`);
 
+	// Something may have changed by hand since the last save
+	await updateIcons(content);
 	// Once this is live, no undo brings an old picture back
 	await trashUnused();
 
-	const text = JSON.stringify(content);
+	const text = JSON.stringify([content, await readIcons()]);
 	const isInContent = (src: string) => text.includes(src) || text.includes(encodeURI(src));
 
 	// Only content and its pictures. Anything else that is half done in the project stays out.
-	const status = await git('status', '--porcelain', '-z', '--no-renames', '--untracked-files=all', '--', ...Object.values(files), datesFile, 'public');
+	const status = await git('status', '--porcelain', '-z', '--no-renames', '--untracked-files=all', '--', ...Object.values(files), datesFile, iconsFile, 'public');
 	const changed = status.split('\0').filter(Boolean).map((line) => ({ file: line.slice(3), isGone: line.slice(0, 2).includes('D') }))
 		.filter(({ file, isGone }) => !file.startsWith('public/') || (isPicture(file) && (isGone || isInContent(file.replace('public', '')))));
 	const before = (await git('rev-parse', 'HEAD')).trim();

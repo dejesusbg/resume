@@ -1,7 +1,8 @@
 import { Anchor, IconText } from '@/components/ui/Link';
 import PixelO from '@/components/ui/PixelO';
+import SiteIcon from '@/components/ui/SiteIcon';
 import { EntryProps } from '@/i18n/locale';
-import { getEntryText, toDateTime, toMonth } from '@/lib/content';
+import { getEntryText, toDateTime, toDay } from '@/lib/content';
 import { editable } from '@/lib/editable';
 import clsx from 'clsx';
 import { useLocale, useTranslations } from 'next-intl';
@@ -32,9 +33,27 @@ export const Cover = ({ image, index, className, iconClassName }: CoverProps) =>
 	);
 };
 
-export const EntryDate = ({ date }: { date: string | null }) => {
+// What it is and when, like "youtube video · dec 28, 2026". In the list, a phone only has room for one per line,
+// and on its own page, an article says it's in English to whoever is reading the site in Spanish.
+export const EntryInfo = ({ entry, inList }: { entry: EntryProps; inList?: boolean }) => {
 	const t = useTranslations('mosaicPage');
-	return date ? <time dateTime={toDateTime(date)}>{toMonth(date)}</time> : <span>{t('draft')}</span>;
+	const locale = useLocale();
+	const { category } = getEntryText(entry, locale);
+
+	return (
+		<div lang={locale} className="text-sm/[22px] text-cloud/80">
+			<p>
+				{category && (
+					<>
+						<span className={clsx('whitespace-nowrap', inList && 'max-sm:block')}><SiteIcon href={entry.link} />{category}</span>
+						<span className={clsx(inList && 'max-sm:hidden')}> · </span>
+					</>
+				)}
+				{entry.date ? <time dateTime={toDateTime(entry.date)} className="whitespace-nowrap">{toDay(entry.date, locale)}</time> : t('draft')}
+			</p>
+			{!inList && locale !== 'en' && <p>{t('english')}</p>}
+		</div>
+	);
 };
 
 const Entry = ({ entry, index }: { entry: EntryProps; index: number }) => {
@@ -43,17 +62,15 @@ const Entry = ({ entry, index }: { entry: EntryProps; index: number }) => {
 	return (
 		<li className="py-6 first:pt-0 last:pb-0">
 			<div className="relative flex gap-4 group" {...editable(`mosaic.${entry.slug}`)}>
-				<div className="flex flex-col items-center w-28 sm:w-36 gap-1.5 shrink-0 text-xs/5 font-medium text-cloud/80">
-					<Cover image={entry.image} index={index} className="w-full" iconClassName="size-7" />
-					<EntryDate date={entry.date} />
-				</div>
+				<Cover image={entry.image} index={index} className="self-start w-28 sm:w-36 shrink-0" iconClassName="size-7" />
 				<div className="flex flex-col min-w-0 gap-1.5">
 					<h2 className="font-semibold">
 						<Anchor href={entry.link ?? `/mosaic/${entry.slug}`} className="group-hover:text-berry after:absolute after:inset-0">
 							<IconText type={entry.link ? 'out' : 'next'}>{title}</IconText>
 						</Anchor>
 					</h2>
-					<p>{line}</p>
+					<p lang="en">{line}</p>
+					<EntryInfo entry={entry} inList />
 				</div>
 			</div>
 		</li>

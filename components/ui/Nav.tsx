@@ -14,7 +14,7 @@ const Nav = () => {
 	const t = useTranslations('nav');
 
 	return (
-		<nav aria-label={t('label')}>
+		<nav aria-label={t('label')} className="max-sm:pr-32 max-[24.375rem]:pr-16">
 			<ul className="flex flex-wrap gap-x-3.5 sm:gap-x-5">
 				{tabs.map(({ key, href, paths }) => {
 					const isPage = pathname === href;

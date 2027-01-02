@@ -7,7 +7,9 @@ import { useSyncExternalStore } from 'react';
 export interface LinkTarget {
 	text: string;
 	href: string;
+	icon: boolean;
 	apply: (href: string) => void;
+	setIcon: (on: boolean) => void;
 }
 
 export interface ArticleTools {

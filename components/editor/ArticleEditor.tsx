@@ -3,11 +3,10 @@ import { DeleteAction } from '@/components/editor/Controls';
 import { Block, createBlock, toBlocks, toBody } from '@/components/editor/markdown';
 import RichText from '@/components/editor/RichText';
 import { set, setMosaicTitle, update, useEditor } from '@/components/editor/store';
-import { Cover, EntryDate } from '@/components/sections/Mosaic';
+import { Cover, EntryInfo } from '@/components/sections/Mosaic';
 import { listClassName, quoteClassName } from '@/components/ui/article';
 import { EntryProps } from '@/i18n/locale';
 import clsx from 'clsx';
-import { useLocale } from 'next-intl';
 import { Fragment, useEffect, useRef, useState } from 'react';
 
 const outline = 'rounded-lg outline-offset-10 focus:outline-2 focus:outline-periw';
@@ -29,12 +28,12 @@ interface EditableArticleProps {
 	entry: EntryProps;
 	position: number;
 	index: number;
-	locale: 'en' | 'es';
 }
 
 // The article itself, with every piece of text ready to type in
-const EditableArticle = ({ entry, position, index, locale }: EditableArticleProps) => {
-	const { title, body = '' } = entry[locale];
+const EditableArticle = ({ entry, position, index }: EditableArticleProps) => {
+	// Articles are only in English, so this is the same in both languages
+	const { title, body = '' } = entry.en;
 	const [blocks, setBlocks] = useState(() => toBlocks(body));
 	const [focus, setFocus] = useState<{ id: number; at: number | 'end' } | null>(null);
 	const saved = useRef(body);
@@ -56,7 +55,7 @@ const EditableArticle = ({ entry, position, index, locale }: EditableArticleProp
 		const markdown = toBody(next);
 		if (markdown === saved.current) return;
 		saved.current = markdown;
-		set('mosaic', [position, locale, 'body'], markdown);
+		set('mosaic', [position, 'en', 'body'], markdown);
 	};
 
 	const replace = (id: number, ...next: Block[]) => latest.current.flatMap((block) => (block.id === id ? next : [block]));
@@ -176,7 +175,7 @@ const EditableArticle = ({ entry, position, index, locale }: EditableArticleProp
 					}}
 					className={clsx(outline, 'font-semibold text-[30px]/[38px] tracking-tighter text-ebony text-balance')}
 				/>
-				<p className="text-sm/[22px] text-cloud/80"><EntryDate date={entry.date} /></p>
+				<EntryInfo entry={entry} />
 			</div>
 			{groups.map((group, order) => (
 				<Fragment key={`${group[0].id}.${group[0].type}`}>
@@ -194,11 +193,10 @@ const EditableArticle = ({ entry, position, index, locale }: EditableArticleProp
 
 const ArticleEditor = ({ slug, index, children }: { slug: string; index: number; children: React.ReactNode }) => {
 	const { on, content } = useEditor();
-	const locale = useLocale() as 'en' | 'es';
 	const position = content?.mosaic.findIndex((entry) => entry.slug === slug) ?? -1;
 	if (!on || !content || position < 0) return children;
 
-	return <EditableArticle key={`${slug}.${locale}`} entry={content.mosaic[position]} position={position} index={index} locale={locale} />;
+	return <EditableArticle key={slug} entry={content.mosaic[position]} position={position} index={index} />;
 };
 
 export default ArticleEditor;

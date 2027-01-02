@@ -1,4 +1,3 @@
-import LanguageToggle from '@/components/ui/LanguageToggle';
 import { Anchor } from '@/components/ui/Link';
 import MarkdownRaw from '@/components/ui/MarkdownRaw';
 import { editable } from '@/lib/editable';
@@ -19,11 +18,10 @@ const Footer = () => {
 	return (
 		<footer className="flex flex-col gap-4 mt-8">
 			<div {...editable('home.credits')}><MarkdownRaw>{credits}</MarkdownRaw></div>
-			<div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+			<div className="flex gap-5">
 				{socials.map(({ name, href, Icon }) => (
 					<Anchor key={name} href={href} aria-label={name} className="p-1 -m-1"><Icon size={20} aria-hidden /></Anchor>
 				))}
-				<LanguageToggle />
 			</div>
 		</footer>
 	);

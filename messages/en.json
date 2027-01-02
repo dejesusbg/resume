@@ -36,7 +36,9 @@
     "home": "Home",
     "projects": "Projects",
     "mosaic": "Mosaic",
-    "missing": "this page doesn't exist."
+    "missing": "this page doesn't exist.",
+    "language": "Ver en español",
+    "code": "es"
   },
   "home": {
     "title": "ricardo",
@@ -61,9 +63,7 @@
     "contact": "Contact me",
     "cta": "View résumé",
     "resume": "/Resume_Ricardo_Barrios.pdf",
-    "credits": "designed in [figma](https://www.figma.com) and coded in [visual studio code](https://code.visualstudio.com) by yours truly. all text is set in the [inter](https://rsms.me/inter/) typeface. last [pushed](https://github.com/dejesusbg/resume) on {date}.",
-    "language": "Ver en español",
-    "code": "es"
+    "credits": "designed in [figma](https://www.figma.com) and coded in [visual studio code](https://code.visualstudio.com) by yours truly. all text is set in the [inter](https://rsms.me/inter/) typeface. last [pushed](https://github.com/dejesusbg/resume) on {date}."
   },
   "projectsPage": {
     "title": "projects",
@@ -97,6 +97,7 @@
     "empty": "Nothing here yet. Soon.",
     "draft": "Draft",
     "back": "Back to mosaic",
+    "english": "This article is only available in English.",
     "next": "Next: {title}"
   },
   "projects": [

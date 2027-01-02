@@ -36,7 +36,9 @@
         "home": "Inicio",
         "projects": "Proyectos",
         "mosaic": "Mosaico",
-        "missing": "esta página no existe."
+        "missing": "esta página no existe.",
+        "language": "View in English",
+        "code": "en"
     },
     "home": {
         "title": "ricardo",
@@ -61,9 +63,7 @@
         "contact": "Contáctame",
         "cta": "Ver currículum",
         "resume": "/Curriculum_Ricardo_Barrios.pdf",
-        "credits": "diseñado en [figma](https://www.figma.com) y programado en [visual studio code](https://code.visualstudio.com). todo está en la tipografía [inter](https://rsms.me/inter/). su último [push](https://github.com/dejesusbg/resume) fue el {date}.",
-        "language": "View in English",
-        "code": "en"
+        "credits": "diseñado en [figma](https://www.figma.com) y programado en [visual studio code](https://code.visualstudio.com). todo está en la tipografía [inter](https://rsms.me/inter/). su último [push](https://github.com/dejesusbg/resume) fue el {date}."
     },
     "projectsPage": {
         "title": "proyectos",
@@ -97,6 +97,7 @@
         "empty": "Todavía no hay nada por acá. Pronto.",
         "draft": "Borrador",
         "back": "Volver a mosaico",
+        "english": "Este artículo solo está disponible en inglés.",
         "next": "Siguiente: {title}"
     },
     "projects": [

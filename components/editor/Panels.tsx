@@ -10,6 +10,7 @@ import Link from '@/components/ui/Link';
 import { CertificationProps, EntryProps, ProjectProps } from '@/i18n/locale';
 import { orderEntries } from '@/lib/content';
 import { languages, Op } from '@/lib/editor/ops';
+import { getSite } from '@/lib/sites';
 import clsx from 'clsx';
 import { usePathname, useRouter } from 'next/navigation';
 import { Fragment, useState } from 'react';
@@ -24,9 +25,17 @@ const toTags = (text: string) => text.split(',').map((tag) => tag.trim()).filter
 const count = (number: number, one: string, many = `${one}s`) => `${number} ${number === 1 ? one : many}`;
 
 const LinkField = () => {
-	const { link } = useEditor();
+	const { link, icons, saving } = useEditor();
 	if (!link) return <Hint>select any words in the text to link them somewhere.</Hint>;
-	return <Field key={link.text} label={`“${link.text}” links to`} exact value={fromHref(link.href)} normalize={cleanHref} placeholder="github.com/..." onChange={link.apply} />;
+	const site = getSite(link.href);
+
+	return (
+		<>
+			<Field key={link.text} label={`“${link.text}” links to`} exact value={fromHref(link.href)} normalize={cleanHref} placeholder="github.com/..." onChange={link.apply} />
+			{site && <Action icon={link.icon ? 'hide' : 'show'} className="w-fit" onClick={() => link.setIcon(!link.icon)}>{link.icon ? "hide the site's icon" : "show the site's icon"}</Action>}
+			{site && link.icon && !saving && !icons?.[site] && <Hint>{`there is no icon for ${site}, so it only shows the words.`}</Hint>}
+		</>
+	);
 };
 
 export const TextPanel = ({ content, locale, path }: PanelProps & { path: string }) => {
@@ -145,12 +154,10 @@ export const EntryPanel = ({ content, locale, slug }: PanelProps & { slug: strin
 	// On its own page, the title and the text are edited in place
 	const isOpen = pathname === `/mosaic/${slug}`;
 	const text = entry[locale];
-	const setText = (key: string, value: string) => set('mosaic', [position, locale, key], value);
-
 	const show = async () => {
 		const { title, line, body } = entry.en;
 		if (!title || !line || (isArticle ? !body : entry.link === 'https://')) {
-			setHint(`it needs a title${isArticle ? '' : ', a link'} and, in english, one line for mosaic${isArticle ? ' and some text' : ''} first.`);
+			setHint(`it needs a title, one line for mosaic and ${isArticle ? 'some text' : 'a link'} first.`);
 			return;
 		}
 		setHint(null);
@@ -182,7 +189,7 @@ export const EntryPanel = ({ content, locale, slug }: PanelProps & { slug: strin
 		<Fragment key={`${slug}.${locale}`}>
 			{isOpen ? (
 				<>
-					<p>click anywhere in the article and type. the title too, which is the same in both languages.</p>
+					<p>click anywhere in the article and type, the title too. articles are only in english, so there is nothing to translate.</p>
 					<div className="flex flex-col gap-1.5">
 						<Label>add to the article</Label>
 						<div className="flex flex-wrap gap-x-5 gap-y-1.5">
@@ -196,16 +203,13 @@ export const EntryPanel = ({ content, locale, slug }: PanelProps & { slug: strin
 					<Divider />
 				</>
 			) : isArticle && <Link href={`/mosaic/${slug}`}>open the article</Link>}
-			<Field label="one line for mosaic" multiline autoFocus={!isOpen} value={text.line} onChange={(value) => setText('line', value)} />
-			{!isOpen && (
-				<>
-					<Divider />
-					<Hint>the rest is the same in both languages, so you only set it once.</Hint>
-					<Field label="title" value={text.title} check={(value) => (value.trim() ? null : 'it needs a title')} onChange={(value) => setMosaicTitle(position, value)} />
-					{!isArticle && (
-						<Field label="link" exact value={fromHref(entry.link)} normalize={cleanHref} onChange={(value) => set('mosaic', [position, 'link'], toHref(value) || 'https://')} />
-					)}
-				</>
+			<Field label="category" value={text.category ?? ''} placeholder="essay, youtube video..." onChange={(value) => set('mosaic', [position, locale, 'category'], value)} />
+			<Divider />
+			<Hint>the rest is the same in both languages, so you only set it once.</Hint>
+			{!isOpen && <Field label="title" value={text.title} check={(value) => (value.trim() ? null : 'it needs a title')} onChange={(value) => setMosaicTitle(position, value)} />}
+			<Field label="one line for mosaic" multiline autoFocus={!isOpen} value={entry.en.line} onChange={(value) => set('mosaic', [position, 'en', 'line'], value)} />
+			{!isOpen && !isArticle && (
+				<Field label="link" exact value={fromHref(entry.link)} normalize={cleanHref} onChange={(value) => set('mosaic', [position, 'link'], toHref(value) || 'https://')} />
 			)}
 			<div className="flex flex-col gap-1.5">
 				<Label>image</Label>

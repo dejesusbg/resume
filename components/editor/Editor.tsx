@@ -7,6 +7,12 @@ import { useLocale } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
+export const EditButton = () => {
+	const { canEdit, on } = useEditor();
+	if (!canEdit || on) return null;
+	return <Action onClick={() => setOn(true)}>edit</Action>;
+};
+
 const Editor = () => {
 	const { canEdit, on, content, selected, view } = useEditor();
 	const locale = useLocale() as 'en' | 'es';
@@ -52,8 +58,7 @@ const Editor = () => {
 		return () => window.removeEventListener('click', handleClick, true);
 	}, [on]);
 
-	if (!canEdit) return null;
-	if (!on) return <Action className="fixed top-[50px] right-[50px]" onClick={() => setOn(true)}>edit</Action>;
+	if (!canEdit || !on) return null;
 
 	const [kind, ...rest] = selected?.split('.') ?? [];
 
@@ -65,6 +70,7 @@ const Editor = () => {
 				li:has(> [data-edit]) { border-color: transparent; }
 				li:has(> [data-edit]):not(:first-child) { padding-top: 16px; }
 				li:has(> [data-edit]):not(:last-child) { padding-bottom: 16px; }
+				[role=textbox] a[style]::before { content: ''; display: inline-block; width: 15px; height: 15px; margin: 0 0.3em 3px; vertical-align: middle; border-radius: 4px; background: var(--icon) center / contain no-repeat; }
 				[data-edit]:hover { outline: 2px solid color-mix(in srgb, var(--color-periw) 40%, transparent); }
 				${selected ? `[data-edit=${JSON.stringify(selected)}] { outline: 2px solid var(--color-periw) !important; }` : ''}
 			`}</style>

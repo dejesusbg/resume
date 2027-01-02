@@ -39,8 +39,8 @@ export const AddEntry = () => {
 
 	const handleAdd = async (type: 'article' | 'link') => {
 		const slug = numbered(`new ${type}`, content.mosaic.map((entry) => entry.slug.replaceAll('-', ' '))).replaceAll(' ', '-');
-		const text = { title: `new ${type}`, line: '' };
-		const value: EntryProps = { slug, date: null, ...(type === 'link' ? { link: 'https://' } : {}), en: text, es: text };
+		const title = `new ${type}`;
+		const value: EntryProps = { slug, date: null, ...(type === 'link' ? { link: 'https://' } : {}), en: { title, line: '' }, es: { title } };
 		const saved = await save([{ op: 'insert', file: 'mosaic', path: [], index: 0, value }]);
 		if (!saved) return;
 		if (type === 'article') router.push(`/mosaic/${slug}`);

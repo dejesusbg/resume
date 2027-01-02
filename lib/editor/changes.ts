@@ -1,4 +1,5 @@
 import { CertificationProps, EntryProps, ProjectProps } from '@/i18n/locale';
+import { toPlain } from '@/lib/content';
 import { Content, FileName, languages, Op, Path, Value } from '@/lib/editor/ops';
 
 export interface Change {
@@ -24,18 +25,17 @@ const names: Record<string, string> = {
 	'mosaicPage.body': 'mosaic, intro',
 	stat: 'highlight',
 	imageSrc: 'icon',
-	line: 'one line',
-	body: 'text',
 };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\\(.)/g, '$1');
 
 const describe = (value: unknown, other?: unknown): string => {
 	if (Array.isArray(value)) return value.join(', ') || 'nothing';
 	if (typeof value !== 'string' || !value) return 'nothing';
-	// When only a link's address changed, show the address
-	return typeof other === 'string' && plain(value) === plain(other) ? value : plain(value);
+	if (typeof other !== 'string' || toPlain(value) !== toPlain(other)) return toPlain(value);
+	// When only a link changed, show its address, and just the paragraph it's in
+	const paragraphs = other.split('\n\n');
+	return value.split('\n\n').filter((paragraph) => !paragraphs.includes(paragraph)).join('\n\n');
 };
 
 interface Paragraph {
@@ -190,7 +190,7 @@ export const getChanges = (live: Content, current: Content): Changes => {
 		}
 		if (!old?.date) {
 			list.push({ title: 'new in mosaic', now: title, before: NOT_YET, undo: [{ op: 'set', file: 'mosaic', path: [index, 'date'], value: null }] });
-			if (!entry.es.line || (!entry.link && !entry.es.body)) untranslated.push(title);
+			if (entry.en.category && !entry.es.category) untranslated.push(title);
 			return;
 		}
 		for (const key of ['link', 'image'] as const) compare(`${title}, ${key}`, 'mosaic', [index, key], old[key], entry[key]);
@@ -202,9 +202,9 @@ export const getChanges = (live: Content, current: Content): Changes => {
 				undo: languages.map((language) => ({ op: 'set', file: 'mosaic', path: [index, language, 'title'], value: old[language].title })),
 			});
 		}
-		for (const key of ['line', 'body'] as const) {
-			compareBoth(`${title}, ${names[key] ?? key}`, (language) => ({ file: 'mosaic', path: [index, language, key] }), (_, language) => [old[language][key], entry[language][key]]);
-		}
+		compareBoth(`${title}, category`, (language) => ({ file: 'mosaic', path: [index, language, 'category'] }), (_, language) => [old[language].category, entry[language].category]);
+		compare(`${title}, one line`, 'mosaic', [index, 'en', 'line'], old.en.line, entry.en.line);
+		compare(`${title}, text`, 'mosaic', [index, 'en', 'body'], old.en.body, entry.en.body);
 	});
 	live.mosaic.forEach((old: EntryProps, index) => {
 		if (!old.date || current.mosaic.some(({ slug }) => slug === old.slug)) return;

@@ -14,11 +14,9 @@ const toTime = (date: string) => {
 
 export const toYear = (date: string) => `20${toParts(date).year}`;
 
-// "12/28/26" -> "12/26", what the site shows
-export const toMonth = (date: string) => {
-	const { month, year } = toParts(date);
-	return `${month}/${year}`;
-};
+// "12/28/26" -> "dec 28, 2026" or "28 dic 2026"
+export const toDay = (date: string, locale: string) =>
+	new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(toTime(date));
 
 // "12/28/26" -> "2026-12-28" and "12/26" -> "2026-12", the formats <time> expects
 export const toDateTime = (date: string) => {
@@ -41,8 +39,11 @@ export const orderEntries = (all: EntryProps[]): EntryProps[] => {
 
 export const getEntries = () => orderEntries(entries as EntryProps[]);
 
-// What isn't translated yet shows in English
+// Only the words, without links or the signs Markdown uses
+export const toPlain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\\(.)/g, '$1');
+
+// What isn't translated yet shows in English. The line and the article always do.
 export const getEntryText = (entry: EntryProps, locale: string): EntryTextProps => {
 	const text = entry[locale as 'en' | 'es'];
-	return { title: text.title || entry.en.title, line: text.line || entry.en.line, body: text.body || entry.en.body };
+	return { title: text.title || entry.en.title, category: text.category || entry.en.category, line: entry.en.line, body: entry.en.body };
 };

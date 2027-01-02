@@ -1,6 +1,7 @@
 'use client';
 import { toHref, toHtml, toMarkdown } from '@/components/editor/markdown';
-import { LinkTarget, update } from '@/components/editor/store';
+import { update, useEditor } from '@/components/editor/store';
+import { getSite } from '@/lib/sites';
 import clsx from 'clsx';
 import { useEffect, useRef } from 'react';
 
@@ -53,6 +54,7 @@ const placeCursor = (element: HTMLElement, at: number | 'end') => {
 const RichText = ({ value, onChange, label, as: Tag = 'div', className, placeholder, plain, focus, onFocus, onEnter, onBackspace }: RichTextProps) => {
 	const ref = useRef<HTMLElement>(null);
 	const last = useRef<string | null>(null);
+	const { icons } = useEditor();
 	const latest = useRef(onChange);
 	latest.current = onChange;
 
@@ -73,6 +75,16 @@ const RichText = ({ value, onChange, label, as: Tag = 'div', className, placehol
 		else ref.current!.innerHTML = toHtml(value);
 	}, [value, plain]);
 
+	// The icons of the links are only drawn (see Editor), so they never get in the way of the text
+	useEffect(() => {
+		if (plain) return;
+		ref.current!.querySelectorAll('a').forEach((link) => {
+			const src = link.dataset.icon !== undefined && icons?.[getSite(link.dataset.href) ?? ''];
+			if (src) link.style.setProperty('--icon', `url("${src}")`);
+			else link.removeAttribute('style');
+		});
+	}, [value, icons, plain]);
+
 	useEffect(() => {
 		if (focus) placeCursor(ref.current!, focus.at);
 	}, [focus]);
@@ -89,22 +101,25 @@ const RichText = ({ value, onChange, label, as: Tag = 'div', className, placehol
 			const range = selection.getRangeAt(0).cloneRange();
 			const text = link?.textContent ?? selection.toString().trim();
 
-			const target: LinkTarget | null = text ? {
-				text,
-				href: link?.dataset.href ?? '',
-				apply: (address) => {
-					if (!link) {
-						if (!address) return;
-						link = document.createElement('a');
-						link.textContent = range.extractContents().textContent;
-						range.insertNode(link);
-					}
-					if (address) link.dataset.href = toHref(address);
-					else delete link.dataset.href;
-					emit();
-				},
-			} : null;
-			update({ link: target });
+			const show = () => update({ link: text ? { text, href: link?.dataset.href ?? '', icon: link?.dataset.icon !== undefined, apply, setIcon } : null });
+			const apply = (address: string) => {
+				if (!link) {
+					if (!address) return;
+					link = document.createElement('a');
+					link.textContent = range.extractContents().textContent;
+					range.insertNode(link);
+				}
+				if (address) link.dataset.href = toHref(address);
+				else delete link.dataset.href;
+				emit();
+				show();
+			};
+			const setIcon = (on: boolean) => {
+				link?.toggleAttribute('data-icon', on);
+				emit();
+				show();
+			};
+			show();
 		};
 		document.addEventListener('selectionchange', handleSelection);
 		return () => document.removeEventListener('selectionchange', handleSelection);

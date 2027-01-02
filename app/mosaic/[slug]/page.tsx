@@ -1,9 +1,9 @@
 import { ArticleEditor } from '@/components/editor';
-import { Cover, EntryDate } from '@/components/sections/Mosaic';
+import { Cover, EntryInfo } from '@/components/sections/Mosaic';
 import JsonLd from '@/components/ui/JsonLd';
 import Link, { Anchor, IconText } from '@/components/ui/Link';
 import MarkdownRaw from '@/components/ui/MarkdownRaw';
-import { getEntries, getEntryText, toDateTime } from '@/lib/content';
+import { getEntries, getEntryText, toDateTime, toPlain } from '@/lib/content';
 import { getPageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -23,23 +23,25 @@ const getArticle = async ({ params }: ArticlePageProps) => {
 	if (index < 0) notFound();
 
 	const next = entries.slice(index + 1).find((entry) => !entry.link);
-	return { ...entries[index], ...getEntryText(entries[index], locale), index, next: next && { slug: next.slug, title: getEntryText(next, locale).title } };
+	const text = getEntryText(entries[index], locale);
+	const [opening, ...rest] = (text.body ?? '').split('\n\n');
+	// The line is short, so Google and shared links get how the article starts too, all in English
+	const description = `${text.line} ${toPlain(opening)}`.trim().toLowerCase();
+	return { ...entries[index], ...text, description, opening, rest: rest.join('\n\n'), entry: entries[index], index, next: next && { slug: next.slug, title: getEntryText(next, locale).title } };
 };
 
 export async function generateMetadata(props: ArticlePageProps): Promise<Metadata> {
-	const { slug, title, line, date, image } = await getArticle(props);
+	const { slug, title, description, date, image } = await getArticle(props);
 	return {
 		// The site shows its text in lowercase through CSS, which shared links and results don't have
-		...(await getPageMetadata({ path: `/mosaic/${slug}`, title: title.toLowerCase(), description: line.toLowerCase(), image, type: 'article' })),
+		...(await getPageMetadata({ path: `/mosaic/${slug}`, title: title.toLowerCase(), description, image, type: 'article' })),
 		...(date ? {} : { robots: { index: false } }),
 	};
 }
 
 export default async function ArticlePage(props: ArticlePageProps) {
 	const t = await getTranslations('mosaicPage');
-	const locale = await getLocale();
-	const { slug, title, line, body = '', date, image, index, next } = await getArticle(props);
-	const [opening, ...rest] = body.split('\n\n');
+	const { slug, title, description, opening, rest, date, image, index, next, entry } = await getArticle(props);
 	const url = `${siteUrl}/mosaic/${slug}`;
 
 	return (
@@ -48,15 +50,17 @@ export default async function ArticlePage(props: ArticlePageProps) {
 			<div>
 				<Link href="/mosaic" type="back">{t('back')}</Link>
 			</div>
-			<ArticleEditor slug={slug} index={index}>
-				<div className="flex flex-col gap-2">
-					<h1 className="font-semibold text-[30px]/[38px] tracking-tighter text-ebony text-balance">{title}</h1>
-					<p className="text-sm/[22px] text-cloud/80"><EntryDate date={date} /></p>
-				</div>
-				<MarkdownRaw>{opening}</MarkdownRaw>
-				<Cover image={image} index={index} iconClassName="size-18" />
-				<MarkdownRaw>{rest.join('\n\n')}</MarkdownRaw>
-			</ArticleEditor>
+			<article lang="en" data-motion-stagger className="flex flex-col gap-6 animate-none">
+				<ArticleEditor slug={slug} index={index}>
+					<div className="flex flex-col gap-2">
+						<h1 className="font-semibold text-[30px]/[38px] tracking-tighter text-ebony text-balance">{title}</h1>
+						<EntryInfo entry={entry} />
+					</div>
+					<MarkdownRaw>{opening}</MarkdownRaw>
+					<Cover image={image} index={index} iconClassName="size-18" />
+					<MarkdownRaw>{rest}</MarkdownRaw>
+				</ArticleEditor>
+			</article>
 			{next && (
 				<p>
 					<Anchor href={`/mosaic/${next.slug}`} className="font-semibold">
@@ -70,9 +74,9 @@ export default async function ArticlePage(props: ArticlePageProps) {
 						'@context': 'https://schema.org',
 						'@type': 'BlogPosting',
 						headline: title.toLowerCase(),
-						description: line.toLowerCase(),
+						description,
 						datePublished: toDateTime(date),
-						inLanguage: locale,
+						inLanguage: 'en',
 						url,
 						mainEntityOfPage: url,
 						...(image && { image: new URL(image, siteUrl).href }),
