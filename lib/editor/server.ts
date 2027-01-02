@@ -4,7 +4,7 @@ import { applyOps, Content, FileName, Op } from '@/lib/editor/ops';
 import { getSite } from '@/lib/sites';
 import { execFile } from 'node:child_process';
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { access, mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { access, mkdir, readdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
@@ -136,6 +136,16 @@ const updateIcons = async (content: Content) => {
 	const found = await Promise.all(getSites(content).map(async (site) => [site, await findIcon(site)] as const));
 	const next = Object.fromEntries(found.filter(([, src]) => src));
 	if (JSON.stringify(next) !== JSON.stringify(await readIcons())) await replaceFile(iconsFile, `${JSON.stringify(next, null, 2)}\n`);
+
+	const directory = path.join(root, 'public/icons');
+	const files = await readdir(directory, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
+		if (error.code === 'ENOENT') return [];
+		throw error;
+	});
+	const used = new Set(Object.values(next));
+	await Promise.all(files
+		.filter((file) => file.isFile() && file.name.endsWith('.png') && !used.has(`/icons/${file.name}`))
+		.map((file) => unlink(path.join(directory, file.name))));
 };
 
 export const load = () => inOrder(async () => getState(await readCurrent()));
