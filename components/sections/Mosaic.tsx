@@ -33,23 +33,29 @@ export const Cover = ({ image, index, className, iconClassName }: CoverProps) =>
 	);
 };
 
-// What it is and when, like "youtube video · dec 28, 2026". In the list, a phone only has room for one per line,
-// and on its own page, an article says it's in English to whoever is reading the site in Spanish.
+const EntryDate = ({ date }: { date: string | null }) => {
+	const t = useTranslations('mosaicPage');
+	const locale = useLocale();
+	return date ? <time dateTime={toDateTime(date)} className="whitespace-nowrap">{toDay(date, locale)}</time> : t('draft');
+};
+
+// What it is and when, like "youtube video · dec 28, 2026". On phones, the list only shows the date under the thumbnail.
+// On its own page, an article also says it's in English to whoever is reading the site in Spanish.
 export const EntryInfo = ({ entry, inList }: { entry: EntryProps; inList?: boolean }) => {
 	const t = useTranslations('mosaicPage');
 	const locale = useLocale();
 	const { category } = getEntryText(entry, locale);
 
 	return (
-		<div lang={locale} className="text-sm/[22px] text-cloud/80">
+		<div lang={locale} className={clsx('text-sm/[22px] text-cloud/80', inList && 'max-sm:hidden')}>
 			<p>
 				{category && (
 					<>
-						<span className={clsx('whitespace-nowrap', inList && 'max-sm:block')}><SiteIcon href={entry.link} />{category}</span>
-						<span className={clsx(inList && 'max-sm:hidden')}> · </span>
+						<span className="whitespace-nowrap"><SiteIcon href={entry.link} />{category}</span>
+						{' · '}
 					</>
 				)}
-				{entry.date ? <time dateTime={toDateTime(entry.date)} className="whitespace-nowrap">{toDay(entry.date, locale)}</time> : t('draft')}
+				<EntryDate date={entry.date} />
 			</p>
 			{!inList && locale !== 'en' && <p>{t('english')}</p>}
 		</div>
@@ -57,12 +63,16 @@ export const EntryInfo = ({ entry, inList }: { entry: EntryProps; inList?: boole
 };
 
 const Entry = ({ entry, index }: { entry: EntryProps; index: number }) => {
-	const { title, line } = getEntryText(entry, useLocale());
+	const locale = useLocale();
+	const { title, line } = getEntryText(entry, locale);
 
 	return (
 		<li className="py-6 first:pt-0 last:pb-0">
 			<div className="relative flex gap-4 group" {...editable(`mosaic.${entry.slug}`)}>
-				<Cover image={entry.image} index={index} className="self-start w-28 sm:w-36 shrink-0" iconClassName="size-7" />
+				<div className="flex flex-col items-center w-28 sm:w-36 sm:self-center gap-1.5 shrink-0 text-xs/5 font-medium text-cloud/80">
+					<Cover image={entry.image} index={index} className="w-full" iconClassName="size-7" />
+					<span lang={locale} className="sm:hidden"><EntryDate date={entry.date} /></span>
+				</div>
 				<div className="flex flex-col min-w-0 gap-1.5">
 					<h2 className="font-semibold">
 						<Anchor href={entry.link ?? `/mosaic/${entry.slug}`} className="group-hover:text-berry after:absolute after:inset-0">
